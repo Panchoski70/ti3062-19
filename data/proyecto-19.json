@@ -1,0 +1,1223 @@
+{
+  "config": {
+    "estudiante": "Nombre del estudiante",
+    "nn": "19",
+    "asignatura": "TI3062 Seguridad en Infraestructura Cloud y Redes",
+    "docente": "Daniel Ruz Moreno",
+    "sede": "La Serena",
+    "nombreProyecto": "Proyecto Integrador: Biblioteca Comunitaria segura en AWS",
+    "urlSistema": "https://ti3062-{NN}.pages.dev",
+    "urlRepo": "https://github.com/Panchoski70/ti3062-{NN}",
+    "urlApp": "http://IP-PUBLICA-WEB-{NN}"
+  },
+  "hitos": [
+    {
+      "id": "H1",
+      "nombre": "Análisis, diseño y sistema de gestión",
+      "fecha": "2026-12-14",
+      "descripcion": "Problemática, requerimientos, comparación cloud, controles NIST y sistema de gestión publicado."
+    },
+    {
+      "id": "H2",
+      "nombre": "Infraestructura y aplicación desplegadas",
+      "fecha": "2026-12-15",
+      "descripcion": "VPC, subredes, Security Groups, instancias EC2, base de datos y aplicación del caso operativas."
+    },
+    {
+      "id": "H3",
+      "nombre": "Endurecimiento y respaldo",
+      "fecha": "2026-12-16",
+      "descripcion": "Usuarios y grupos, sudoers, SSH, MFA, LUKS, auditd, UFW, respaldo automático, restauración y snapshots."
+    },
+    {
+      "id": "H4",
+      "nombre": "Validación y entrega",
+      "fecha": "2026-12-17",
+      "descripcion": "Pruebas P1 a P16, hallazgos, evaluación final, PDF generado y defensa."
+    }
+  ],
+  "tareas": [
+    {
+      "id": "T01",
+      "nombre": "Levantar problemática, actores y requerimientos RF/RNF",
+      "hito": "H1",
+      "rol": "Auditoría",
+      "responsable": "auditor{NN}",
+      "inicio": "2026-12-14",
+      "termino": "2026-12-14",
+      "dependencia": "",
+      "estado": "Completada"
+    },
+    {
+      "id": "T02",
+      "nombre": "Comparar AWS y Azure, estimar costos y justificar selección",
+      "hito": "H1",
+      "rol": "Auditoría",
+      "responsable": "auditor{NN}",
+      "inicio": "2026-12-14",
+      "termino": "2026-12-14",
+      "dependencia": "T01",
+      "estado": "Completada"
+    },
+    {
+      "id": "T03",
+      "nombre": "Seleccionar controles NIST SP 800-53 por capa",
+      "hito": "H1",
+      "rol": "Auditoría",
+      "responsable": "auditor{NN}",
+      "inicio": "2026-12-14",
+      "termino": "2026-12-14",
+      "dependencia": "T01",
+      "estado": "Completada"
+    },
+    {
+      "id": "T04",
+      "nombre": "Desarrollar y publicar el sistema de gestión en Cloudflare Pages",
+      "hito": "H1",
+      "rol": "Desarrollo",
+      "responsable": "dev{NN}",
+      "inicio": "2026-12-14",
+      "termino": "2026-12-15",
+      "dependencia": "T01",
+      "estado": "En curso"
+    },
+    {
+      "id": "T05",
+      "nombre": "Crear VPC-{NN}, subredes, IGW y tablas de rutas",
+      "hito": "H2",
+      "rol": "Administración",
+      "responsable": "admin{NN}",
+      "inicio": "2026-12-15",
+      "termino": "2026-12-15",
+      "dependencia": "T03",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T06",
+      "nombre": "Configurar Security Groups sg-web-{NN} y sg-bd-{NN}",
+      "hito": "H2",
+      "rol": "Administración",
+      "responsable": "admin{NN}",
+      "inicio": "2026-12-15",
+      "termino": "2026-12-15",
+      "dependencia": "T05",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T07",
+      "nombre": "Lanzar web-{NN} y bd-{NN}, instalar MariaDB y retirar salida temporal",
+      "hito": "H2",
+      "rol": "Administración",
+      "responsable": "admin{NN}",
+      "inicio": "2026-12-15",
+      "termino": "2026-12-15",
+      "dependencia": "T06",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T08",
+      "nombre": "Desarrollar y desplegar la aplicación del caso (PHP + MariaDB)",
+      "hito": "H2",
+      "rol": "Desarrollo",
+      "responsable": "dev{NN}",
+      "inicio": "2026-12-15",
+      "termino": "2026-12-15",
+      "dependencia": "T07",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T09",
+      "nombre": "Crear grupos, usuarios, directorios por área y reglas sudoers",
+      "hito": "H3",
+      "rol": "Administración",
+      "responsable": "admin{NN}",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
+      "dependencia": "T07",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T10",
+      "nombre": "Endurecer SSH, llaves ED25519 y MFA TOTP para administradores",
+      "hito": "H3",
+      "rol": "Administración",
+      "responsable": "admin{NN}",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
+      "dependencia": "T09",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T11",
+      "nombre": "Volumen LUKS en /respaldos, respaldo diario con cron y restauración",
+      "hito": "H3",
+      "rol": "Administración",
+      "responsable": "admin{NN}",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
+      "dependencia": "T09",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T12",
+      "nombre": "Configurar auditd y firewall UFW en ambas instancias",
+      "hito": "H3",
+      "rol": "Auditoría",
+      "responsable": "auditor{NN}",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
+      "dependencia": "T09",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T13",
+      "nombre": "Ejecutar pruebas P1 a P16 y registrar hallazgos",
+      "hito": "H4",
+      "rol": "Auditoría",
+      "responsable": "auditor{NN}",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-17",
+      "dependencia": "T10, T11, T12",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T14",
+      "nombre": "Snapshots de ambos volúmenes",
+      "hito": "H4",
+      "rol": "Administración",
+      "responsable": "admin{NN}",
+      "inicio": "2026-12-17",
+      "termino": "2026-12-17",
+      "dependencia": "T11",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T15",
+      "nombre": "Evaluación CIA, riesgos residuales, Gobierno TI y generación del PDF",
+      "hito": "H4",
+      "rol": "Auditoría",
+      "responsable": "auditor{NN}",
+      "inicio": "2026-12-17",
+      "termino": "2026-12-17",
+      "dependencia": "T13",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T16",
+      "nombre": "Publicar copia del sistema de gestión en web-{NN} (/gestion) dentro de la VPC",
+      "hito": "H2",
+      "rol": "Desarrollo",
+      "responsable": "dev{NN}",
+      "inicio": "2026-12-15",
+      "termino": "2026-12-15",
+      "dependencia": "T08",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T17",
+      "nombre": "Entregar archivo txt con la URL del sistema y el PDF aprobado",
+      "hito": "H4",
+      "rol": "Auditoría",
+      "responsable": "auditor{NN}",
+      "inicio": "2026-12-17",
+      "termino": "2026-12-17",
+      "dependencia": "T15",
+      "estado": "Pendiente"
+    }
+  ],
+  "problema": {
+    "titulo": "Biblioteca Comunitaria Los Aromos: registro seguro de socios y préstamos",
+    "contexto": "La Biblioteca Comunitaria Los Aromos es una organización vecinal con cerca de 2.000 libros y 300 socios. Hoy registra socios y préstamos en un cuaderno y en una planilla guardada en un computador compartido. Esto provoca pérdida de libros (no se sabe quién tiene cada ejemplar), atrasos sin seguimiento y exposición de datos personales de los socios (nombre, RUT, teléfono y correo), que cualquier persona con acceso al computador puede ver o copiar. La directiva necesita un sistema web centralizado, disponible para los voluntarios, que proteja los datos personales y permita recuperar la información ante una falla.",
+    "procesos": "Inscripción de nuevos socios\nRegistro de préstamos de libros\nControl de devoluciones y atrasos\nConsulta de préstamos vigentes por socio\nRespaldo de la información",
+    "necesidades": "Proteger los datos personales de los socios frente a accesos no autorizados\nSaber en todo momento qué libros están prestados y a quién\nAcceso a la aplicación desde cualquier lugar para los voluntarios\nRecuperar la información si falla el servidor\nRegistrar quién realiza cambios administrativos",
+    "normativa": "Ley 19.628 sobre protección de la vida privada y su actualización mediante la Ley 21.719, que obligan a resguardar los datos personales con medidas de seguridad apropiadas. Por ello la base de datos queda aislada en una subred privada, los respaldos se cifran y los accesos administrativos se auditan."
+  },
+  "actores": [
+    {
+      "actor": "Directiva de la biblioteca",
+      "interes": "Dueña del servicio. Necesita información confiable de préstamos y cumplir con la protección de datos de los socios."
+    },
+    {
+      "actor": "Voluntarios (bibliotecarios)",
+      "interes": "Usuarios diarios de la aplicación. Inscriben socios y registran préstamos."
+    },
+    {
+      "actor": "Socios",
+      "interes": "Titulares de los datos personales. Esperan que su información esté protegida."
+    },
+    {
+      "actor": "Administrador de sistemas (admin{NN})",
+      "interes": "Mantiene la infraestructura, aplica parches y gestiona accesos."
+    },
+    {
+      "actor": "Desarrollador (dev{NN})",
+      "interes": "Mantiene la aplicación web y su conexión con la base de datos."
+    },
+    {
+      "actor": "Auditor (auditor{NN})",
+      "interes": "Revisa registros de auditoría y verifica el cumplimiento de los controles."
+    }
+  ],
+  "caracteristicas": [
+    {
+      "caracteristica": "Datos personales sensibles (RUT, teléfono, correo)",
+      "diseno": "La base de datos se ubica en una subred privada sin IP pública y solo acepta conexiones desde sg-web-{NN}."
+    },
+    {
+      "caracteristica": "Acceso remoto de voluntarios",
+      "diseno": "La aplicación se publica en la subred pública por HTTP/HTTPS, el único servicio abierto a Internet."
+    },
+    {
+      "caracteristica": "Equipo técnico pequeño con roles distintos",
+      "diseno": "Tres grupos funcionales (administración, desarrollo, auditoría) con permisos sudo específicos por rol."
+    },
+    {
+      "caracteristica": "Información histórica que no se puede perder",
+      "diseno": "Respaldo diario automatizado, almacenado en un volumen cifrado con LUKS, y snapshots de los volúmenes."
+    },
+    {
+      "caracteristica": "Presupuesto reducido",
+      "diseno": "Dos instancias pequeñas (t3.micro o similar) en una sola zona, sin servicios administrados de costo adicional."
+    }
+  ],
+  "requerimientos": [
+    {
+      "id": "RF-01",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe permitir inscribir socios con nombre, RUT, teléfono y correo.",
+      "control": "AC-3"
+    },
+    {
+      "id": "RF-02",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe permitir registrar un préstamo asociado a un socio existente, con título del libro y fecha de devolución.",
+      "control": "AC-3"
+    },
+    {
+      "id": "RF-03",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe listar los préstamos registrados junto con el nombre del socio, leídos desde la base de datos.",
+      "control": "AC-6"
+    },
+    {
+      "id": "RF-04",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe listar los socios inscritos con la cantidad de préstamos de cada uno.",
+      "control": "AC-6"
+    },
+    {
+      "id": "RF-05",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe destacar los préstamos cuya fecha de devolución ya venció.",
+      "control": "SI-10"
+    },
+    {
+      "id": "RF-06",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe validar el RUT (dígito verificador), el correo, el teléfono y que la fecha de devolución no sea anterior a la de préstamo.",
+      "control": "SI-10"
+    },
+    {
+      "id": "RF-07",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe mostrar el RUT de los socios parcialmente oculto en los listados.",
+      "control": "AC-3"
+    },
+    {
+      "id": "RF-08",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe impedir inscribir dos socios con el mismo RUT.",
+      "control": "SI-10"
+    },
+    {
+      "id": "RF-09",
+      "tipo": "RF",
+      "categoria": "Funcional",
+      "descripcion": "El sistema debe rechazar formularios enviados desde otro sitio (token anti falsificación CSRF).",
+      "control": "SC-8"
+    },
+    {
+      "id": "RNF-01",
+      "tipo": "RNF",
+      "categoria": "Seguridad",
+      "descripcion": "La base de datos solo debe ser accesible desde la instancia web, sin IP pública ni salida a Internet.",
+      "control": "SC-7"
+    },
+    {
+      "id": "RNF-02",
+      "tipo": "RNF",
+      "categoria": "Seguridad",
+      "descripcion": "El acceso administrativo debe usar llaves ED25519 y un segundo factor TOTP; se prohíbe root y contraseña por SSH.",
+      "control": "IA-2(1), AC-17"
+    },
+    {
+      "id": "RNF-03",
+      "tipo": "RNF",
+      "categoria": "Seguridad",
+      "descripcion": "Los respaldos de la base de datos deben almacenarse cifrados en reposo.",
+      "control": "SC-28"
+    },
+    {
+      "id": "RNF-04",
+      "tipo": "RNF",
+      "categoria": "Seguridad",
+      "descripcion": "Debe registrarse el uso de sudo, los accesos SSH y los cambios en archivos críticos.",
+      "control": "AU-2, AU-12"
+    },
+    {
+      "id": "RNF-05",
+      "tipo": "RNF",
+      "categoria": "Disponibilidad",
+      "descripcion": "Debe existir un respaldo diario automático y la restauración debe poder hacerse en menos de 1 hora.",
+      "control": "CP-9"
+    },
+    {
+      "id": "RNF-06",
+      "tipo": "RNF",
+      "categoria": "Rendimiento",
+      "descripcion": "El listado de préstamos debe responder en menos de 2 segundos con hasta 5.000 registros.",
+      "control": "SC-5"
+    },
+    {
+      "id": "RNF-07",
+      "tipo": "RNF",
+      "categoria": "Seguridad",
+      "descripcion": "La aplicación debe estar disponible por HTTPS.",
+      "control": "SC-8"
+    },
+    {
+      "id": "RNF-08",
+      "tipo": "RNF",
+      "categoria": "Seguridad",
+      "descripcion": "Las credenciales de la base de datos no deben estar en el código ni en el repositorio público.",
+      "control": "IA-5"
+    },
+    {
+      "id": "RNF-09",
+      "tipo": "RNF",
+      "categoria": "Disponibilidad",
+      "descripcion": "Tras un reinicio, las instancias deben volver a operar sin intervención manual (volumen cifrado y servicios).",
+      "control": "CP-9"
+    }
+  ],
+  "dependencias": [
+    {
+      "tipo": "Dependencia",
+      "descripcion": "La aplicación web depende de la disponibilidad de la base de datos en bd-{NN}.",
+      "impacto": "Si bd-{NN} falla, la aplicación no puede insertar ni listar. Se mitiga con respaldo diario y snapshots."
+    },
+    {
+      "tipo": "Dependencia",
+      "descripcion": "La administración de bd-{NN} depende de web-{NN} como bastión SSH.",
+      "impacto": "No existe acceso directo a la base desde Internet; si web-{NN} cae, se pierde también el acceso administrativo a bd-{NN}."
+    },
+    {
+      "tipo": "Limitación",
+      "descripcion": "AWS Academy no permite administrar IAM, CloudTrail ni el cifrado de volúmenes EBS.",
+      "impacto": "Identidad, MFA, cifrado en reposo y auditoría se aplican a nivel de sistema operativo (usuarios, TOTP, LUKS y auditd)."
+    },
+    {
+      "tipo": "Limitación",
+      "descripcion": "Las sesiones de AWS Academy duran unas 4 horas y al terminar apagan las instancias.",
+      "impacto": "Se asocia la Elastic IP EIP-{NN} a web-{NN} para mantener la misma IP pública entre sesiones, y el volumen LUKS se desbloquea al arrancar. La IP del administrador sí puede cambiar y obliga a actualizar la regla SSH de sg-web-{NN}."
+    },
+    {
+      "tipo": "Limitación",
+      "descripcion": "Despliegue en una sola zona de disponibilidad por costo.",
+      "impacto": "Existe un punto único de falla; se compensa con respaldos y snapshots para recuperar el servicio."
+    }
+  ],
+  "proveedores": [
+    {
+      "proveedor": "AWS",
+      "servicio": "Amazon EC2 (2 instancias t3.micro Ubuntu), Amazon VPC con subred pública y privada, Internet Gateway, Security Groups, volúmenes EBS gp3 de 8 GB y snapshots.",
+      "seguridad": "Security Groups con estado y referencia entre grupos, Network ACL, subredes privadas, cifrado EBS e IAM (estos dos no disponibles en AWS Academy).",
+      "disponibilidad": "Varias zonas de disponibilidad por región; SLA de 99,5% para una instancia individual. Snapshots EBS para recuperación.",
+      "costo": 20.7,
+      "fuente": "Estimación referencial en us-east-1 con AWS Pricing Calculator (calculator.aws): 2 x t3.micro (~7,59 c/u), 2 x 8 GB gp3 (~0,64 c/u), 1 IPv4 pública (~3,65) y snapshots (~0,40). Verificar y adjuntar enlace.",
+      "beneficios": "Es la plataforma usada en la asignatura (AWS Academy), con documentación amplia y referencia entre Security Groups, que permite cumplir la regla de origen de la base de datos.",
+      "limitaciones": "En AWS Academy no se gestiona IAM, CloudTrail ni cifrado EBS; sesiones con tiempo limitado.",
+      "riesgos": "Dependencia del proveedor; IP pública cambia al reiniciar; mala configuración de Security Groups expone servicios."
+    },
+    {
+      "proveedor": "Microsoft Azure",
+      "servicio": "Azure Virtual Machines (2 x B1s Ubuntu), Virtual Network con dos subredes, Network Security Groups y discos administrados SSD estándar.",
+      "seguridad": "Network Security Groups y Application Security Groups, Entra ID con MFA, cifrado de discos por defecto, Microsoft Defender for Cloud.",
+      "disponibilidad": "Zonas de disponibilidad en regiones seleccionadas; SLA de 99,9% para una VM con disco SSD premium.",
+      "costo": 21.5,
+      "fuente": "Estimación referencial en East US con la calculadora de precios de Azure (azure.microsoft.com/pricing/calculator): 2 x B1s (~7,59 c/u), 2 discos SSD estándar (~2,40 c/u) e IP pública estándar (~3,65). Verificar y adjuntar enlace.",
+      "beneficios": "Cifrado de discos e identidad con MFA incluidos; buena integración con herramientas Microsoft.",
+      "limitaciones": "No hay cuenta académica disponible en la asignatura; costo similar o algo mayor; curva de aprendizaje distinta.",
+      "riesgos": "Costos por servicios de seguridad adicionales; dependencia del proveedor; configuración de NSG con reglas por defecto permisivas para tráfico interno de la VNet."
+    }
+  ],
+  "seleccion": {
+    "proveedor": "AWS",
+    "justificacion": "AWS cumple los requerimientos con costo similar a Azure y es la plataforma disponible en la asignatura. La VPC con subred privada y los Security Groups con referencia entre grupos cumplen RNF-01 (base de datos solo accesible desde la web). EC2 sobre Ubuntu permite aplicar a nivel de sistema operativo MFA, llaves ED25519 y LUKS, cubriendo RNF-02 y RNF-03 pese a las limitaciones de AWS Academy. Los snapshots EBS y el respaldo con cron cubren RNF-05. El tamaño t3.micro es suficiente para RNF-06 con el volumen esperado de la biblioteca.",
+    "gobierno": "La selección se alinea con Gobierno TI porque usa una plataforma que el equipo ya domina (menor riesgo operativo), mantiene el costo bajo control y permite definir responsables por rol (administración, desarrollo, auditoría), trazabilidad mediante auditd y continuidad mediante respaldos y snapshots.",
+    "region": "us-east-1 (Norte de Virginia, región asignada por AWS Academy)",
+    "zona": "us-east-1a",
+    "justZona": "Ambas instancias se ubican en la misma zona (us-east-1a) para que la conexión web a base de datos tenga baja latencia y no genere costo de transferencia entre zonas. Se acepta el riesgo de una sola zona por presupuesto y se mitiga con respaldo diario cifrado y snapshots de ambos volúmenes, que permiten recrear las instancias en otra zona si fuera necesario."
+  },
+  "componentes": [
+    {
+      "componente": "Usuarios del sistema operativo",
+      "acceso": "Un usuario por grupo funcional (admin{NN}, dev{NN}, auditor{NN}), llaves ED25519 individuales, AllowGroups en SSH.",
+      "rol": "Garantiza que cada acción quede asociada a una persona y un rol."
+    },
+    {
+      "componente": "Roles (grupos y sudoers)",
+      "acceso": "Reglas en /etc/sudoers.d/ con comandos específicos para desarrollo y auditoría; solo administración tiene sudo completo y con MFA.",
+      "rol": "Aplica mínimo privilegio en la administración."
+    },
+    {
+      "componente": "Aplicación web (endpoints)",
+      "acceso": "Solo puertos 80/443 expuestos; formularios con consultas preparadas; credenciales de BD en archivo fuera del directorio publicado.",
+      "rol": "Reduce la superficie expuesta a Internet y evita inyección SQL."
+    },
+    {
+      "componente": "Base de datos",
+      "acceso": "Puerto 3306 solo desde sg-web-{NN}; usuario app{NN} con SELECT e INSERT solo sobre ti3062_{NN}, ligado a la IP privada de web-{NN}.",
+      "rol": "Protege los datos personales de los socios."
+    },
+    {
+      "componente": "API de administración de AWS",
+      "acceso": "Acceso mediante la cuenta de AWS Academy del estudiante; IAM no administrable en el laboratorio.",
+      "rol": "Limita quién puede modificar la infraestructura (control del proveedor)."
+    },
+    {
+      "componente": "Respaldos",
+      "acceso": "Volumen LUKS montado en /respaldos con permisos 700 para administración.",
+      "rol": "Protege la confidencialidad de las copias de la base de datos."
+    }
+  ],
+  "controles": [
+    {
+      "codigo": "AC-6",
+      "nombre": "Mínimo privilegio",
+      "riesgo": "Uso indebido de privilegios por usuarios no administradores o por la aplicación.",
+      "punto": "/etc/sudoers.d/ en ambas instancias y privilegios del usuario app{NN} en MariaDB.",
+      "capa": "Identidad",
+      "requerimiento": "RF-03, RNF-02",
+      "impacto": "Un usuario comprometido no puede administrar el sistema completo.",
+      "estado": "Pendiente"
+    },
+    {
+      "codigo": "IA-2(1)",
+      "nombre": "MFA para cuentas privilegiadas",
+      "riesgo": "Robo o filtración de la llave SSH del administrador.",
+      "punto": "PAM + sshd en web-{NN} y bd-{NN} (google-authenticator) para el grupo de administración.",
+      "capa": "Identidad",
+      "requerimiento": "RNF-02",
+      "impacto": "La llave por sí sola no basta para entrar como administrador.",
+      "estado": "Pendiente"
+    },
+    {
+      "codigo": "AC-17",
+      "nombre": "Acceso remoto",
+      "riesgo": "Ataques de fuerza bruta y acceso directo como root.",
+      "punto": "/etc/ssh/sshd_config: sin root, sin contraseña, MaxAuthTries 3, AllowGroups, tiempos de sesión.",
+      "capa": "Identidad",
+      "requerimiento": "RNF-02",
+      "impacto": "Reduce intentos válidos y sesiones abandonadas.",
+      "estado": "Pendiente"
+    },
+    {
+      "codigo": "SC-7",
+      "nombre": "Protección de límites",
+      "riesgo": "Exposición de la base de datos a Internet y salida no controlada.",
+      "punto": "VPC-{NN} con subred privada sin ruta a Internet, sg-web-{NN}, sg-bd-{NN} y UFW en ambas instancias.",
+      "capa": "Red",
+      "requerimiento": "RNF-01",
+      "impacto": "La base de datos queda inalcanzable desde fuera de la VPC.",
+      "estado": "Pendiente"
+    },
+    {
+      "codigo": "SC-28",
+      "nombre": "Protección de información en reposo",
+      "riesgo": "Lectura de respaldos si se roba o copia el volumen.",
+      "punto": "Volumen LUKS montado en /respaldos en bd-{NN}.",
+      "capa": "Proveedor",
+      "requerimiento": "RNF-03",
+      "impacto": "Los respaldos son ilegibles sin la clave del volumen.",
+      "estado": "Pendiente"
+    },
+    {
+      "codigo": "AU-12",
+      "nombre": "Generación de registros de auditoría",
+      "riesgo": "Cambios críticos sin trazabilidad.",
+      "punto": "auditd con reglas sobre sudo, /etc/passwd, /etc/sudoers, sshd_config y accesos SSH.",
+      "capa": "Identidad",
+      "requerimiento": "RNF-04",
+      "impacto": "Permite saber quién hizo qué y cuándo.",
+      "estado": "Pendiente"
+    },
+    {
+      "codigo": "CP-9",
+      "nombre": "Respaldo del sistema",
+      "riesgo": "Pérdida de datos por falla, error o ataque.",
+      "punto": "cron diario con mysqldump hacia /respaldos y snapshots EBS.",
+      "capa": "Proveedor",
+      "requerimiento": "RNF-05",
+      "impacto": "Recuperación de la información en menos de 1 hora.",
+      "estado": "Pendiente"
+    },
+    {
+      "codigo": "SI-10",
+      "nombre": "Validación de entradas",
+      "riesgo": "Inyección SQL desde los formularios.",
+      "punto": "Código PHP de la aplicación con consultas preparadas (PDO) y validación de campos.",
+      "capa": "Aplicación",
+      "requerimiento": "RF-01, RF-02",
+      "impacto": "Los formularios no permiten ejecutar consultas maliciosas.",
+      "estado": "Pendiente"
+    },
+    {
+      "codigo": "SC-8",
+      "nombre": "Confidencialidad en la transmisión",
+      "riesgo": "Captura de datos de socios en tránsito entre el voluntario y el servidor.",
+      "punto": "Apache en web-{NN} con módulo SSL (puerto 443) y token CSRF en formularios.",
+      "capa": "Aplicación",
+      "requerimiento": "RNF-07, RF-09",
+      "impacto": "El tráfico puede viajar cifrado; el certificado autofirmado queda como riesgo residual.",
+      "estado": "Parcial"
+    },
+    {
+      "codigo": "IA-5",
+      "nombre": "Gestión de autenticadores",
+      "riesgo": "Exposición de contraseñas o llaves compartidas.",
+      "punto": "Llaves ED25519 por usuario y credenciales de BD en /etc/biblioteca/db.ini (640 root:www-data).",
+      "capa": "Identidad",
+      "requerimiento": "RNF-02, RNF-08",
+      "impacto": "Cada persona usa su propia llave y la clave de la BD no es pública.",
+      "estado": "Pendiente"
+    }
+  ],
+  "red": [
+    {
+      "componente": "VPC",
+      "valor": "VPC-{NN} · 10.{IP}.0.0/16",
+      "proposito": "Red aislada del proyecto."
+    },
+    {
+      "componente": "Subred pública",
+      "valor": "subred-publica-{NN} · 10.{IP}.1.0/24 · tabla rt-publica-{NN} con 0.0.0.0/0 hacia IGW-{NN}",
+      "proposito": "Publicación de la aplicación web."
+    },
+    {
+      "componente": "Subred privada",
+      "valor": "subred-privada-{NN} · 10.{IP}.2.0/24 · tabla rt-privada-{NN} solo local · IP pública automática deshabilitada",
+      "proposito": "Alojamiento aislado de la base de datos."
+    },
+    {
+      "componente": "Internet Gateway",
+      "valor": "IGW-{NN} asociado a VPC-{NN}",
+      "proposito": "Salida a Internet de la subred pública."
+    },
+    {
+      "componente": "Elastic IP",
+      "valor": "EIP-{NN} asociada a web-{NN}",
+      "proposito": "IP pública fija para la aplicación aunque el laboratorio se reinicie."
+    },
+    {
+      "componente": "Instancia web",
+      "valor": "web-{NN} · Ubuntu Server 24.04 · t3.micro · IP privada 10.{IP}.1.10 · Apache + PHP · us-east-1a",
+      "proposito": "Aplicación del caso conectada a la base de datos."
+    },
+    {
+      "componente": "Instancia base de datos",
+      "valor": "bd-{NN} · Ubuntu Server 24.04 · t3.micro · IP privada 10.{IP}.2.10 · MariaDB · sin IP pública · disco adicional de 2 GB cifrado · us-east-1a",
+      "proposito": "Base de datos ti3062_{NN} de la aplicación."
+    }
+  ],
+  "sg": [
+    {
+      "grupo": "sg-web-{NN}",
+      "puerto": "80, 443 (HTTP/HTTPS)",
+      "origen": "0.0.0.0/0",
+      "justificacion": "Acceso público de los voluntarios a la aplicación."
+    },
+    {
+      "grupo": "sg-web-{NN}",
+      "puerto": "22 (SSH)",
+      "origen": "IP de administración del estudiante (/32)",
+      "justificacion": "Administración remota solo desde un origen conocido."
+    },
+    {
+      "grupo": "sg-bd-{NN}",
+      "puerto": "3306 (MariaDB)",
+      "origen": "sg-web-{NN} (instancia 10.{IP}.1.10)",
+      "justificacion": "Solo la aplicación web puede conectarse a la base de datos."
+    },
+    {
+      "grupo": "sg-bd-{NN}",
+      "puerto": "22 (SSH)",
+      "origen": "sg-web-{NN} (bastión)",
+      "justificacion": "La base de datos solo se administra saltando desde web-{NN}."
+    }
+  ],
+  "bitacora": [
+    {
+      "id": "B01",
+      "fecha": "2026-12-15",
+      "configuracion": "Creación de VPC, subredes, IGW y tablas de rutas",
+      "instancia": "AWS",
+      "comando": "Consola VPC: VPC-{NN} 10.{IP}.0.0/16; subredes 10.{IP}.1.0/24 y 10.{IP}.2.0/24 en us-east-1a; IGW-{NN}; rt-publica-{NN} 0.0.0.0/0 -> IGW-{NN}; rt-privada-{NN} solo local.",
+      "justificacion": "Separar la capa pública de la privada (SC-7).",
+      "responsable": "admin{NN}",
+      "tarea": "T05",
+      "control": "SC-7",
+      "evTitulo": "Topología: VPC, subredes y tablas de rutas",
+      "evDesc": "Mapa de recursos de VPC-{NN} (pestaña Resource map), subredes y rutas de cada tabla.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B02",
+      "fecha": "2026-12-15",
+      "configuracion": "Security Groups con mínimo privilegio",
+      "instancia": "AWS",
+      "comando": "sg-web-{NN}: 80/443 desde 0.0.0.0/0, 22 desde IP/32. sg-bd-{NN}: 3306 y 22 solo desde sg-web-{NN}.",
+      "justificacion": "Exponer solo lo necesario (SC-7).",
+      "responsable": "admin{NN}",
+      "tarea": "T06",
+      "control": "SC-7",
+      "evTitulo": "Reglas de entrada de los Security Groups",
+      "evDesc": "Captura de las reglas de entrada de ambos grupos.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B03",
+      "fecha": "2026-12-15",
+      "configuracion": "Instalación de MariaDB con salida temporal y retiro de la salida",
+      "instancia": "bd-{NN}",
+      "comando": "Instancias web-{NN} (10.{IP}.1.10) y bd-{NN} (10.{IP}.2.10). En bd-{NN}: NAT Gateway temporal, sudo apt install -y mariadb-server auditd cryptsetup ufw libpam-google-authenticator; luego se elimina la ruta 0.0.0.0/0 y el NAT Gateway.",
+      "justificacion": "Instalar paquetes y dejar el estado final sin Internet.",
+      "responsable": "admin{NN}",
+      "tarea": "T07",
+      "control": "SC-7",
+      "evTitulo": "Tabla de rutas privada final",
+      "evDesc": "Tabla rt-privada-{NN} solo con la ruta local.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B04",
+      "fecha": "2026-12-15",
+      "configuracion": "Base de datos, tablas y usuario de la aplicación",
+      "instancia": "bd-{NN}",
+      "comando": "CREATE DATABASE ti3062_{NN}; tablas socios y prestamos (FK prestamos.socio_id -> socios.id); CREATE USER 'app{NN}'@'10.{IP}.1.10'; GRANT SELECT, INSERT ON ti3062_{NN}.* TO 'app{NN}'@'10.{IP}.1.10'; bind-address = 10.{IP}.2.10.",
+      "justificacion": "Privilegios mínimos para la aplicación (AC-6).",
+      "responsable": "dev{NN}",
+      "tarea": "T08",
+      "control": "AC-6",
+      "evTitulo": "Permisos del usuario app{NN}",
+      "evDesc": "Salida de SHOW GRANTS para app{NN}.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B05",
+      "fecha": "2026-12-15",
+      "configuracion": "Despliegue de la aplicación del caso",
+      "instancia": "web-{NN}",
+      "comando": "sudo apt install -y apache2 php libapache2-mod-php php-mysql ssl-cert; a2enmod ssl; a2ensite default-ssl; app en /var/www/html; credenciales en /etc/biblioteca/db.ini (640 root:www-data), fuera del código publicado.",
+      "justificacion": "Separar credenciales del código y validar entradas (SI-10).",
+      "responsable": "dev{NN}",
+      "tarea": "T08",
+      "control": "SI-10",
+      "evTitulo": "Aplicación operativa",
+      "evDesc": "Formulario de préstamo y listado leído desde la base de datos.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B05b",
+      "fecha": "2026-12-15",
+      "configuracion": "Copia del sistema de gestión publicada en AWS",
+      "instancia": "web-{NN}",
+      "comando": "sudo mkdir -p /var/www/html/gestion; sudo cp -r ti3062-{NN}/index.html ti3062-{NN}/css ti3062-{NN}/js ti3062-{NN}/data /var/www/html/gestion/",
+      "justificacion": "El producto también queda operativo dentro de la VPC, además de Cloudflare Pages.",
+      "responsable": "dev{NN}",
+      "tarea": "T16",
+      "control": "SC-7",
+      "evTitulo": "Sistema de gestión servido desde web-{NN}",
+      "evDesc": "Navegador en http://IP-PUBLICA-WEB-{NN}/gestion mostrando el panel.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B06",
+      "fecha": "2026-12-16",
+      "configuracion": "Grupos, usuarios, directorios y sudoers",
+      "instancia": "web-{NN} y bd-{NN}",
+      "comando": "groupadd gadmin{NN} gdesarrollo{NN} gauditoria{NN}; useradd -m -s /bin/bash -g (grupo funcional) admin{NN}, dev{NN} y auditor{NN}; /srv/areas/administracion, /srv/areas/desarrollo y /srv/areas/auditoria con chmod 2770; /etc/sudoers.d/ti3062 con comandos específicos para desarrollo y auditoría; usuario ubuntu eliminado.",
+      "justificacion": "Mínimo privilegio por rol (AC-6).",
+      "responsable": "admin{NN}",
+      "tarea": "T09",
+      "control": "AC-6",
+      "evTitulo": "Usuarios, grupos y sudoers",
+      "evDesc": "Salida de id de cada usuario, ls -l de directorios y contenido de sudoers.d.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B07",
+      "fecha": "2026-12-16",
+      "configuracion": "Endurecimiento SSH y llaves ED25519",
+      "instancia": "web-{NN} y bd-{NN}",
+      "comando": "/etc/ssh/sshd_config.d/01-ti3062.conf: PermitRootLogin no, PasswordAuthentication no, KbdInteractiveAuthentication yes, AuthenticationMethods publickey, MaxAuthTries 3, ClientAliveInterval 300, ClientAliveCountMax 2, MaxSessions 2, AllowGroups gadmin{NN} gdesarrollo{NN} gauditoria{NN}. Llaves ED25519 por usuario.",
+      "justificacion": "Acceso remoto controlado (AC-17).",
+      "responsable": "admin{NN}",
+      "tarea": "T10",
+      "control": "AC-17",
+      "evTitulo": "Configuración SSH efectiva",
+      "evDesc": "Salida de sshd -T filtrada con las directivas aplicadas.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B08",
+      "fecha": "2026-12-16",
+      "configuracion": "MFA TOTP para administración",
+      "instancia": "web-{NN} y bd-{NN}",
+      "comando": "pam_google_authenticator.so en /etc/pam.d/sshd (sin common-auth); al final de sshd_config: Match Group gadmin{NN} / AuthenticationMethods publickey,keyboard-interactive. google-authenticator ejecutado por admin{NN} en cada instancia.",
+      "justificacion": "Segundo factor para cuentas privilegiadas (IA-2(1)).",
+      "responsable": "admin{NN}",
+      "tarea": "T10",
+      "control": "IA-2(1)",
+      "evTitulo": "Inicio de sesión con código de verificación",
+      "evDesc": "Ingreso de admin{NN} solicitando código TOTP (sin mostrar QR ni secretos).",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B09",
+      "fecha": "2026-12-16",
+      "configuracion": "Volumen cifrado LUKS en /respaldos",
+      "instancia": "bd-{NN}",
+      "comando": "cryptsetup luksFormat /dev/nvme1n1; cryptsetup open con nombre respaldos; mkfs.ext4 /dev/mapper/respaldos; montaje en /respaldos; desbloqueo al arranque con /etc/crypttab (llave en /root, permisos 400) y /etc/fstab con nofail.",
+      "justificacion": "Cifrado en reposo de los respaldos (SC-28).",
+      "responsable": "admin{NN}",
+      "tarea": "T11",
+      "control": "SC-28",
+      "evTitulo": "Volumen LUKS montado",
+      "evDesc": "Salida de lsblk y cryptsetup status.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B10",
+      "fecha": "2026-12-16",
+      "configuracion": "Respaldo diario automatizado y restauración",
+      "instancia": "bd-{NN}",
+      "comando": "/usr/local/bin/respaldo-bd.sh (mysqldump --single-transaction | gzip hacia /respaldos/bd, retención 7 días); /etc/cron.d/respaldo-bd: 0 2 * * *; restauración probada en la base ti3062_{NN}_prueba.",
+      "justificacion": "Continuidad del servicio (CP-9).",
+      "responsable": "admin{NN}",
+      "tarea": "T11",
+      "control": "CP-9",
+      "evTitulo": "Cron, archivos de respaldo y restauración",
+      "evDesc": "crontab, listado de /respaldos y conteo de registros tras restaurar.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B11",
+      "fecha": "2026-12-16",
+      "configuracion": "Reglas de auditd",
+      "instancia": "web-{NN} y bd-{NN}",
+      "comando": "/etc/audit/rules.d/ti3062.rules: -w /usr/bin/sudo -p x -k sudo_uso; -w /etc/passwd, /etc/sudoers, /etc/sudoers.d/, /etc/ssh/sshd_config y sshd_config.d/ -p wa; -w /var/log/wtmp -p wa -k accesos_ssh. augenrules --load.",
+      "justificacion": "Trazabilidad de acciones críticas (AU-12).",
+      "responsable": "auditor{NN}",
+      "tarea": "T12",
+      "control": "AU-12",
+      "evTitulo": "Reglas auditd cargadas",
+      "evDesc": "Salida de auditctl -l y un ausearch de ejemplo.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B12",
+      "fecha": "2026-12-16",
+      "configuracion": "Firewall UFW coherente con los Security Groups",
+      "instancia": "web-{NN} y bd-{NN}",
+      "comando": "web-{NN}: ufw default deny incoming; allow 80/tcp y 443/tcp; limit 22/tcp (el origen de SSH lo restringe sg-web-{NN}). bd-{NN}: ufw default deny incoming; allow from 10.{IP}.1.10 to any port 3306,22 proto tcp.",
+      "justificacion": "Defensa en profundidad: el host replica las reglas del Security Group. En web-{NN} SSH se limita por intentos para no bloquear la administración si cambia la IP del administrador; el origen lo controla sg-web-{NN} (SC-7).",
+      "responsable": "admin{NN}",
+      "tarea": "T12",
+      "control": "SC-7",
+      "evTitulo": "Estado de UFW",
+      "evDesc": "Salida de ufw status verbose en ambas instancias.",
+      "imagen": "",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "B13",
+      "fecha": "2026-12-17",
+      "configuracion": "Snapshots de volúmenes",
+      "instancia": "AWS",
+      "comando": "Consola EC2 > Volumes > Create snapshot para el disco de web-{NN} y los dos discos de bd-{NN}.",
+      "justificacion": "Recuperación completa de las instancias (CP-9).",
+      "responsable": "admin{NN}",
+      "tarea": "T14",
+      "control": "CP-9",
+      "evTitulo": "Snapshots completados",
+      "evDesc": "Listado de snapshots en estado completed.",
+      "imagen": "",
+      "estado": "Pendiente"
+    }
+  ],
+  "pruebas": [
+    {
+      "id": "P1",
+      "objetivo": "Acceso a la aplicación desde Internet (80/443)",
+      "comando": "Navegador: http://IP-PUBLICA-WEB-{NN} y https://IP-PUBLICA-WEB-{NN}; registrar un socio y un préstamo y ver ambos listados.",
+      "esperado": "Aplicación operativa, inserta y lista datos.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "SC-7, SI-10",
+      "imagen": ""
+    },
+    {
+      "id": "P2",
+      "objetivo": "Escaneo de puertos a bd-{NN} desde el exterior",
+      "comando": "Desde el PC del estudiante: nmap -Pn -p 22,3306 10.{IP}.2.10 y consola EC2 mostrando bd-{NN} sin IP pública. Comparación: nmap -Pn -p 22,80,443,3306 IP-PUBLICA-WEB-{NN}.",
+      "esperado": "Sin acceso; sin IP pública.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "SC-7",
+      "imagen": ""
+    },
+    {
+      "id": "P3",
+      "objetivo": "Conexión web a base de datos con el usuario de la aplicación",
+      "comando": "Desde web-{NN}: mysql -h 10.{IP}.2.10 -u app{NN} -p ti3062_{NN} -e 'SELECT COUNT(*) FROM prestamos;'. Desde bd-{NN}: mysql -h 10.{IP}.2.10 -u app{NN} -p (debe ser rechazado).",
+      "esperado": "Conexión exitosa solo desde web-{NN}.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "AC-6, SC-7",
+      "imagen": ""
+    },
+    {
+      "id": "P4",
+      "objetivo": "Salida a Internet desde bd-{NN}",
+      "comando": "Desde bd-{NN}: ping -c 3 8.8.8.8; curl -m 5 https://example.com",
+      "esperado": "Falla.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "SC-7",
+      "imagen": ""
+    },
+    {
+      "id": "P5",
+      "objetivo": "SSH con contraseña o como root",
+      "comando": "ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password admin{NN}@IP-PUBLICA-WEB-{NN}; ssh -i ~/.ssh/admin{NN} root@IP-PUBLICA-WEB-{NN}",
+      "esperado": "Rechazado.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "AC-17",
+      "imagen": ""
+    },
+    {
+      "id": "P6",
+      "objetivo": "SSH administrativo sin código TOTP",
+      "comando": "ssh web-{NN} (usuario admin{NN}, llave correcta) ingresando un código de verificación incorrecto 3 veces.",
+      "esperado": "Rechazado.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "IA-2(1)",
+      "imagen": ""
+    },
+    {
+      "id": "P7",
+      "objetivo": "Comando no autorizado en sudoers",
+      "comando": "Como dev{NN}: sudo cat /etc/shadow. Luego como auditor{NN}: sudo ausearch -k sudo_uso -i --start today y sudo tail -n 100 /var/log/auth.log (línea 'command not allowed').",
+      "esperado": "Denegado y registrado en auditd.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "AC-6, AU-12",
+      "imagen": ""
+    },
+    {
+      "id": "P8",
+      "objetivo": "Lectura del volumen LUKS cerrado",
+      "comando": "En bd-{NN}: sudo umount /respaldos; sudo cryptsetup close respaldos; sudo file -s /dev/nvme1n1; sudo mount /dev/nvme1n1 /mnt (falla); sudo dd if=/dev/nvme1n1 bs=1M skip=16 count=1 2>/dev/null | od -c | head",
+      "esperado": "Datos ilegibles.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "SC-28",
+      "imagen": ""
+    },
+    {
+      "id": "P9",
+      "objetivo": "La aplicación responde por HTTPS",
+      "comando": "curl -kI https://IP-PUBLICA-WEB-{NN} (desde el PC)",
+      "esperado": "HTTP 200 por el puerto 443.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "SC-8",
+      "imagen": ""
+    },
+    {
+      "id": "P10",
+      "objetivo": "Intento de inyección SQL en el formulario",
+      "comando": "Formulario de socio con nombre: x' OR '1'='1 y RUT válido; revisar el listado.",
+      "esperado": "Se guarda como texto literal; no altera ni expone datos.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "SI-10",
+      "imagen": ""
+    },
+    {
+      "id": "P11",
+      "objetivo": "El usuario de la aplicación no puede borrar ni modificar",
+      "comando": "Desde web-{NN}: mysql -h 10.{IP}.2.10 -u app{NN} -p ti3062_{NN} -e 'DELETE FROM prestamos;'",
+      "esperado": "Acceso denegado (sin privilegio DELETE).",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "AC-6",
+      "imagen": ""
+    },
+    {
+      "id": "P12",
+      "objetivo": "Restauración del respaldo",
+      "comando": "En bd-{NN}: restaurar el último respaldo en ti3062_{NN}_prueba y comparar COUNT(*) con la base original.",
+      "esperado": "Mismo número de registros.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "CP-9",
+      "imagen": ""
+    },
+    {
+      "id": "P13",
+      "objetivo": "Cambios críticos quedan registrados en auditd",
+      "comando": "sudo touch /etc/ssh/sshd_config; sudo ausearch -k cambios_ssh -i | tail",
+      "esperado": "Evento con usuario (auid) admin{NN}, fecha y archivo.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "AU-12",
+      "imagen": ""
+    },
+    {
+      "id": "P14",
+      "objetivo": "Recuperación tras reinicio",
+      "comando": "sudo reboot en bd-{NN}; luego df -h /respaldos y abrir la aplicación.",
+      "esperado": "/respaldos montado y aplicación operativa sin pasos manuales.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "CP-9",
+      "imagen": ""
+    },
+    {
+      "id": "P15",
+      "objetivo": "Separación de directorios por área",
+      "comando": "Como dev{NN}: ls /srv/areas/administracion y touch /srv/areas/desarrollo/prueba.txt",
+      "esperado": "Denegado en administración; permitido en desarrollo.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "AC-6",
+      "imagen": ""
+    },
+    {
+      "id": "P16",
+      "objetivo": "Las credenciales no son accesibles",
+      "comando": "curl -k https://IP-PUBLICA-WEB-{NN}/db.ini y ls -l /etc/biblioteca/db.ini; búsqueda de la clave en GitHub.",
+      "esperado": "404 en web; archivo 640 root:www-data; clave ausente del repositorio.",
+      "obtenido": "",
+      "resultado": "Pendiente",
+      "control": "IA-5",
+      "imagen": ""
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "HZ01",
+      "descripcion": "AWS Academy no permite habilitar IAM, CloudTrail ni cifrado EBS.",
+      "clasificacion": "Desviación",
+      "requerimiento": "RNF-03, RNF-04",
+      "control": "SC-28, AU-12",
+      "impacto": "Sin auditoría ni cifrado a nivel de proveedor; un error de configuración en la consola no queda registrado.",
+      "correccion": "Se compensa con LUKS y auditd en el sistema operativo. En producción se habilitaría CloudTrail y cifrado EBS."
+    },
+    {
+      "id": "HZ02",
+      "descripcion": "La IP pública del administrador cambia (por ejemplo, al conectarse desde la sede) y obliga a editar la regla SSH de sg-web-{NN}.",
+      "clasificacion": "Riesgo",
+      "requerimiento": "RNF-02",
+      "control": "AC-17",
+      "impacto": "Riesgo de abrir SSH a 0.0.0.0/0 por comodidad, exponiendo el servicio a fuerza bruta.",
+      "correccion": "Mantener /32 y actualizarlo en cada sesión; en producción usar VPN o AWS Systems Manager Session Manager."
+    }
+  ],
+  "cia": [
+    {
+      "dimension": "Confidencialidad",
+      "control": "SC-7 (subred privada, Security Groups, UFW), SC-28 (LUKS), IA-2(1) (MFA), AC-6 (mínimo privilegio), SC-8 (HTTPS), IA-5 (credenciales protegidas)",
+      "verificacion": "P2, P5, P6, P7, P8, P9 y P16.",
+      "impacto": "Los datos personales de los socios no son accesibles desde Internet ni legibles en los respaldos."
+    },
+    {
+      "dimension": "Integridad",
+      "control": "AC-6 (usuario app{NN} solo SELECT e INSERT), SI-10 (consultas preparadas), AU-12 (auditd)",
+      "verificacion": "P3, P7, P10, P11 y P13.",
+      "impacto": "Solo la aplicación modifica datos y los cambios administrativos quedan registrados."
+    },
+    {
+      "dimension": "Disponibilidad",
+      "control": "CP-9 (respaldo diario, restauración probada y snapshots), zona us-east-1a justificada",
+      "verificacion": "P1, P12 y P14.",
+      "impacto": "Ante una falla se recupera la información en menos de 1 hora."
+    }
+  ],
+  "riesgos": [
+    {
+      "riesgo": "Falla de la zona us-east-1a o de una instancia (punto único de falla).",
+      "impacto": "Alto",
+      "probabilidad": "Baja",
+      "continuidad": "La aplicación queda fuera de servicio hasta recrear la instancia desde snapshot.",
+      "tratamiento": "Aceptado por costo; mitigado con snapshots y respaldo diario."
+    },
+    {
+      "riesgo": "Pérdida de la clave LUKS.",
+      "impacto": "Alto",
+      "probabilidad": "Baja",
+      "continuidad": "Los respaldos cifrados serían irrecuperables.",
+      "tratamiento": "Guardar la clave en un gestor de contraseñas de la directiva, fuera del servidor."
+    },
+    {
+      "riesgo": "HTTPS con certificado autofirmado (sin dominio propio en el laboratorio).",
+      "impacto": "Medio",
+      "probabilidad": "Media",
+      "continuidad": "El navegador muestra advertencia y los voluntarios podrían aceptar un certificado falso (ataque de intermediario).",
+      "tratamiento": "Usar dominio propio con certificado válido de Let's Encrypt y redirección forzada a HTTPS."
+    },
+    {
+      "riesgo": "Los respaldos están en el mismo servidor que la base de datos.",
+      "impacto": "Medio",
+      "probabilidad": "Media",
+      "continuidad": "Si se pierde bd-{NN}, se pierden también los respaldos locales.",
+      "tratamiento": "Copiar los respaldos a otro almacenamiento (por ejemplo S3) además de los snapshots."
+    },
+    {
+      "riesgo": "La llave de desbloqueo automático del volumen LUKS está en el disco raíz de bd-{NN}.",
+      "impacto": "Medio",
+      "probabilidad": "Baja",
+      "continuidad": "Si alguien obtiene una copia completa de ambos discos, podría abrir los respaldos.",
+      "tratamiento": "Desbloqueo manual con frase o uso de un servicio de llaves (AWS KMS) en producción."
+    }
+  ],
+  "gobierno": [
+    {
+      "ambito": "Identidad",
+      "coherencia": "Un usuario por rol con llave ED25519 propia; sin cuentas compartidas ni root remoto.",
+      "evidencia": "B06, B07 · AC-6, AC-17"
+    },
+    {
+      "ambito": "Acceso",
+      "coherencia": "Mínimo privilegio en sudoers, base de datos y Security Groups; MFA para administración.",
+      "evidencia": "B02, B04, B08 · AC-6, IA-2(1), SC-7"
+    },
+    {
+      "ambito": "Monitoreo",
+      "coherencia": "auditd registra sudo, cambios de usuarios, sudoers, configuración SSH y accesos.",
+      "evidencia": "B11 · AU-12"
+    },
+    {
+      "ambito": "Continuidad",
+      "coherencia": "Snapshots de ambos volúmenes y zona de disponibilidad justificada.",
+      "evidencia": "B13 · CP-9"
+    },
+    {
+      "ambito": "Respaldo",
+      "coherencia": "Respaldo diario automatizado en volumen cifrado, con restauración probada.",
+      "evidencia": "B09, B10 · CP-9, SC-28"
+    }
+  ],
+  "mejoras": [
+    {
+      "accion": "Reemplazar el certificado autofirmado por uno válido (Let's Encrypt) y forzar la redirección de HTTP a HTTPS.",
+      "control": "SC-8",
+      "gobierno": "Acceso",
+      "evidencia": "Prueba con curl -I mostrando redirección 301 y certificado válido."
+    },
+    {
+      "accion": "Enviar los registros de auditd a un servidor centralizado o a CloudWatch Logs.",
+      "control": "AU-9",
+      "gobierno": "Monitoreo",
+      "evidencia": "Registros visibles fuera de la instancia aunque se borren localmente."
+    },
+    {
+      "accion": "Copiar los respaldos cifrados a un almacenamiento externo con retención de 30 días.",
+      "control": "CP-9",
+      "gobierno": "Respaldo",
+      "evidencia": "Listado de respaldos en el almacenamiento externo y restauración desde ahí."
+    },
+    {
+      "accion": "Desplegar una segunda instancia web en otra zona con balanceador de carga.",
+      "control": "CP-7",
+      "gobierno": "Continuidad",
+      "evidencia": "Aplicación disponible al detener una de las instancias."
+    }
+  ],
+  "cierre": {
+    "conclusion": "El proyecto implementa en AWS una aplicación para la Biblioteca Comunitaria Los Aromos que separa la capa web de la base de datos, aplica mínimo privilegio en red, sistema operativo y base de datos, exige MFA para administración, cifra los respaldos y registra las acciones críticas. Las limitaciones de AWS Academy se compensaron con controles a nivel de sistema operativo. Los riesgos residuales principales (zona única, certificado HTTPS autofirmado y respaldos locales) quedan documentados con acciones de mejora alineadas a NIST SP 800-53."
+  },
+  "fuentes": [
+    {
+      "referencia": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "uso": "Selección y justificación de controles"
+    },
+    {
+      "referencia": "AWS Pricing Calculator",
+      "url": "https://calculator.aws",
+      "uso": "Estimación de costos AWS"
+    },
+    {
+      "referencia": "Calculadora de precios de Microsoft Azure",
+      "url": "https://azure.microsoft.com/pricing/calculator",
+      "uso": "Estimación de costos Azure"
+    },
+    {
+      "referencia": "Documentación de Amazon VPC: subredes, tablas de rutas y Security Groups",
+      "url": "https://docs.aws.amazon.com/vpc/",
+      "uso": "Diseño de la red"
+    },
+    {
+      "referencia": "Ley 19.628 sobre protección de la vida privada y Ley 21.719 (Chile)",
+      "url": "https://www.bcn.cl/leychile",
+      "uso": "Normativa de datos personales"
+    },
+    {
+      "referencia": "Pauta Evaluación 4, Proyecto Integrador Cloud, TI3062",
+      "url": "",
+      "uso": "Requisitos del proyecto"
+    }
+  ],
+  "documento": {
+    "titulo": "",
+    "autor": "",
+    "aprobadoPor": "",
+    "tipografia": "helvetica",
+    "notas": "",
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true,
+    "s6": true,
+    "s7": true,
+    "graficos": true,
+    "evidencias": true
+  },
+  "historialPDF": []
+}
