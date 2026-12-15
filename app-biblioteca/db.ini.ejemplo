@@ -1,0 +1,7 @@
+; Copia este archivo en web-19 como /etc/biblioteca/db.ini y pon la contraseña real.
+; Nunca subas el archivo con la contraseña real al repositorio.
+host = 10.19.2.10
+puerto = 3306
+nombre = ti3062_19
+usuario = app19
+clave = "CAMBIAR_POR_LA_CLAVE_REAL"
