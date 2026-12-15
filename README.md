@@ -6,21 +6,21 @@ Caso implementado: **Biblioteca Comunitaria Los Aromos**, registro seguro de soc
 
 - **Autor:** Nombre del estudiante · N° de lista 19
 - **Sistema publicado:** https://ti3062-19.pages.dev
-- **Repositorio:** https://github.com/USUARIO/ti3062-19
+- **Repositorio:** https://github.com/Panchoski70/ti3062-19
 
 ## Módulos
 
 | Módulo | Contenido |
 |---|---|
-| Panel de resumen | Indicadores calculados desde los datos: avance %, tareas por estado y rol, controles implementados, pruebas aprobadas/fallidas, riesgos residuales |
+| Panel de resumen | Indicadores y gráficos calculados desde los datos: avance %, avance por hito, tareas por estado y rol, controles por capa, pruebas por resultado, riesgos residuales |
 | Datos del proyecto | Estudiante, número de lista y URLs |
-| Gestión y planificación | Hitos y tareas con rol, responsable, fechas, dependencia y estado |
+| Gestión y planificación | Hitos y tareas con rol, responsable, fechas, dependencia y estado; carta Gantt automática |
 | Problemática y requerimientos | Contexto, actores, procesos, características clave, RF/RNF, dependencias y limitaciones |
 | Análisis cloud | Comparación AWS / Azure y selección justificada |
 | Controles NIST | Componentes con control de acceso y controles por capa |
-| Implementación y bitácora | Topología, Security Groups y registro por fecha con evidencias |
-| Validación y cierre | Pruebas P1 a P8, hallazgos, CIA, riesgos residuales, Gobierno TI y mejoras |
-| Documento | Botón que genera el PDF |
+| Implementación y bitácora | Topología dibujada desde los datos, Security Groups y registro por fecha con evidencias |
+| Validación y cierre | Pruebas P1 a P16, hallazgos, CIA, riesgos residuales, Gobierno TI y mejoras |
+| Documento | Informe personalizable: secciones, gráficos, imágenes, tipografía, notas de última hora y fuentes; vista previa, aprobación y historial de versiones |
 
 ## Uso
 
@@ -28,8 +28,9 @@ Caso implementado: **Biblioteca Comunitaria Los Aromos**, registro seguro de soc
 2. Los cambios se guardan automáticamente en el navegador (localStorage).
 3. **Exportar JSON** descarga el proyecto completo. Para respaldarlo en el repositorio, reemplaza `/data/proyecto-19.json` con ese archivo y haz commit.
 4. **Importar JSON** o **Cargar desde repositorio** restauran el proyecto completo.
-5. **Generar PDF** arma el documento técnico con los datos actuales. Si se modifica un dato, el PDF regenerado refleja el cambio.
-6. Las capturas de evidencia se guardan en `/evidencias` y se referencian en cada registro con su ruta (por ejemplo `evidencias/b01-vpc.png`).
+5. **Generar PDF** arma el documento técnico con los datos actuales. Si se modifica un dato, el PDF regenerado refleja el cambio. En la pestaña **Documento** se puede personalizar, revisar en vista previa y aprobar antes de descargar.
+6. Todas las listas se pueden ordenar por cualquier campo (por ejemplo, tareas por fecha o estado).
+7. Las capturas de evidencia se guardan en `/evidencias` y se referencian en cada registro con su ruta (por ejemplo `evidencias/b01-vpc.png`).
 
 En los textos, `{NN}` se reemplaza por el número de lista con dos dígitos y `{IP}` por el número sin cero inicial (para direcciones IP).
 
