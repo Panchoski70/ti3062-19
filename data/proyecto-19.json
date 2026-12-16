@@ -1,14 +1,14 @@
 {
   "config": {
-    "estudiante": "Nombre del estudiante",
+    "estudiante": "Francisco Tapia",
     "nn": "19",
     "asignatura": "TI3062 Seguridad en Infraestructura Cloud y Redes",
     "docente": "Daniel Ruz Moreno",
     "sede": "La Serena",
     "nombreProyecto": "Proyecto Integrador: Biblioteca Comunitaria segura en AWS",
-    "urlSistema": "https://ti3062-{NN}.pages.dev",
+    "urlSistema": "https://ti3062-19.pages.dev",
     "urlRepo": "https://github.com/Panchoski70/ti3062-{NN}",
-    "urlApp": "http://IP-PUBLICA-WEB-{NN}"
+    "urlApp": "http://IP-PUBLICA-WEB-19"
   },
   "hitos": [
     {
@@ -20,7 +20,7 @@
     {
       "id": "H2",
       "nombre": "Infraestructura y aplicación desplegadas",
-      "fecha": "2026-12-15",
+      "fecha": "2026-12-16",
       "descripcion": "VPC, subredes, Security Groups, instancias EC2, base de datos y aplicación del caso operativas."
     },
     {
@@ -79,7 +79,7 @@
       "inicio": "2026-12-14",
       "termino": "2026-12-15",
       "dependencia": "T01",
-      "estado": "En curso"
+      "estado": "Completada"
     },
     {
       "id": "T05",
@@ -87,8 +87,8 @@
       "hito": "H2",
       "rol": "Administración",
       "responsable": "admin{NN}",
-      "inicio": "2026-12-15",
-      "termino": "2026-12-15",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
       "dependencia": "T03",
       "estado": "Pendiente"
     },
@@ -98,8 +98,8 @@
       "hito": "H2",
       "rol": "Administración",
       "responsable": "admin{NN}",
-      "inicio": "2026-12-15",
-      "termino": "2026-12-15",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
       "dependencia": "T05",
       "estado": "Pendiente"
     },
@@ -109,8 +109,8 @@
       "hito": "H2",
       "rol": "Administración",
       "responsable": "admin{NN}",
-      "inicio": "2026-12-15",
-      "termino": "2026-12-15",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
       "dependencia": "T06",
       "estado": "Pendiente"
     },
@@ -120,8 +120,8 @@
       "hito": "H2",
       "rol": "Desarrollo",
       "responsable": "dev{NN}",
-      "inicio": "2026-12-15",
-      "termino": "2026-12-15",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
       "dependencia": "T07",
       "estado": "Pendiente"
     },
@@ -208,8 +208,8 @@
       "hito": "H2",
       "rol": "Desarrollo",
       "responsable": "dev{NN}",
-      "inicio": "2026-12-15",
-      "termino": "2026-12-15",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
       "dependencia": "T08",
       "estado": "Pendiente"
     },
@@ -230,7 +230,7 @@
     "contexto": "La Biblioteca Comunitaria Los Aromos es una organización vecinal con cerca de 2.000 libros y 300 socios. Hoy registra socios y préstamos en un cuaderno y en una planilla guardada en un computador compartido. Esto provoca pérdida de libros (no se sabe quién tiene cada ejemplar), atrasos sin seguimiento y exposición de datos personales de los socios (nombre, RUT, teléfono y correo), que cualquier persona con acceso al computador puede ver o copiar. La directiva necesita un sistema web centralizado, disponible para los voluntarios, que proteja los datos personales y permita recuperar la información ante una falla.",
     "procesos": "Inscripción de nuevos socios\nRegistro de préstamos de libros\nControl de devoluciones y atrasos\nConsulta de préstamos vigentes por socio\nRespaldo de la información",
     "necesidades": "Proteger los datos personales de los socios frente a accesos no autorizados\nSaber en todo momento qué libros están prestados y a quién\nAcceso a la aplicación desde cualquier lugar para los voluntarios\nRecuperar la información si falla el servidor\nRegistrar quién realiza cambios administrativos",
-    "normativa": "Ley 19.628 sobre protección de la vida privada y su actualización mediante la Ley 21.719, que obligan a resguardar los datos personales con medidas de seguridad apropiadas. Por ello la base de datos queda aislada en una subred privada, los respaldos se cifran y los accesos administrativos se auditan."
+    "normativa": "Ley 19.628 sobre protección de la vida privada, que es la norma vigente, y su modificación mediante la Ley 21.719, cuya entrada en vigencia fue aplazada al 15 de octubre de 2027 por la Ley 21.855. El diseño se adelanta a esa exigencia resguardando los datos personales con medidas de seguridad apropiadas: la base de datos queda aislada en una subred privada, los respaldos se cifran y los accesos administrativos se auditan."
   },
   "actores": [
     {
@@ -441,21 +441,21 @@
       "servicio": "Amazon EC2 (2 instancias t3.micro Ubuntu), Amazon VPC con subred pública y privada, Internet Gateway, Security Groups, volúmenes EBS gp3 de 8 GB y snapshots.",
       "seguridad": "Security Groups con estado y referencia entre grupos, Network ACL, subredes privadas, cifrado EBS e IAM (estos dos no disponibles en AWS Academy).",
       "disponibilidad": "Varias zonas de disponibilidad por región; SLA de 99,5% para una instancia individual. Snapshots EBS para recuperación.",
-      "costo": 20.7,
-      "fuente": "Estimación referencial en us-east-1 con AWS Pricing Calculator (calculator.aws): 2 x t3.micro (~7,59 c/u), 2 x 8 GB gp3 (~0,64 c/u), 1 IPv4 pública (~3,65) y snapshots (~0,40). Verificar y adjuntar enlace.",
+      "costo": 20.67,
+      "fuente": "Estimación referencial en us-east-1 con AWS Pricing Calculator (calculator.aws): 2 x t3.micro (~7,59 c/u), 2 x 8 GB gp3 (~0,64 c/u), 1 x 2 GB gp3 (~0,16), 1 IPv4 pública (~3,65) y snapshots (~0,40). Verificar y adjuntar enlace.",
       "beneficios": "Es la plataforma usada en la asignatura (AWS Academy), con documentación amplia y referencia entre Security Groups, que permite cumplir la regla de origen de la base de datos.",
       "limitaciones": "En AWS Academy no se gestiona IAM, CloudTrail ni cifrado EBS; sesiones con tiempo limitado.",
-      "riesgos": "Dependencia del proveedor; IP pública cambia al reiniciar; mala configuración de Security Groups expone servicios."
+      "riesgos": "Dependencia del proveedor; la IP pública cambia al reiniciar si no se usa una Elastic IP; mala configuración de Security Groups expone servicios."
     },
     {
       "proveedor": "Microsoft Azure",
       "servicio": "Azure Virtual Machines (2 x B1s Ubuntu), Virtual Network con dos subredes, Network Security Groups y discos administrados SSD estándar.",
       "seguridad": "Network Security Groups y Application Security Groups, Entra ID con MFA, cifrado de discos por defecto, Microsoft Defender for Cloud.",
       "disponibilidad": "Zonas de disponibilidad en regiones seleccionadas; SLA de 99,9% para una VM con disco SSD premium.",
-      "costo": 21.5,
+      "costo": 23.63,
       "fuente": "Estimación referencial en East US con la calculadora de precios de Azure (azure.microsoft.com/pricing/calculator): 2 x B1s (~7,59 c/u), 2 discos SSD estándar (~2,40 c/u) e IP pública estándar (~3,65). Verificar y adjuntar enlace.",
       "beneficios": "Cifrado de discos e identidad con MFA incluidos; buena integración con herramientas Microsoft.",
-      "limitaciones": "No hay cuenta académica disponible en la asignatura; costo similar o algo mayor; curva de aprendizaje distinta.",
+      "limitaciones": "No hay cuenta académica disponible en la asignatura; costo algo mayor; curva de aprendizaje distinta.",
       "riesgos": "Costos por servicios de seguridad adicionales; dependencia del proveedor; configuración de NSG con reglas por defecto permisivas para tráfico interno de la VNet."
     }
   ],
@@ -667,7 +667,7 @@
   "bitacora": [
     {
       "id": "B01",
-      "fecha": "2026-12-15",
+      "fecha": "2026-12-16",
       "configuracion": "Creación de VPC, subredes, IGW y tablas de rutas",
       "instancia": "AWS",
       "comando": "Consola VPC: VPC-{NN} 10.{IP}.0.0/16; subredes 10.{IP}.1.0/24 y 10.{IP}.2.0/24 en us-east-1a; IGW-{NN}; rt-publica-{NN} 0.0.0.0/0 -> IGW-{NN}; rt-privada-{NN} solo local.",
@@ -682,7 +682,7 @@
     },
     {
       "id": "B02",
-      "fecha": "2026-12-15",
+      "fecha": "2026-12-16",
       "configuracion": "Security Groups con mínimo privilegio",
       "instancia": "AWS",
       "comando": "sg-web-{NN}: 80/443 desde 0.0.0.0/0, 22 desde IP/32. sg-bd-{NN}: 3306 y 22 solo desde sg-web-{NN}.",
@@ -697,7 +697,7 @@
     },
     {
       "id": "B03",
-      "fecha": "2026-12-15",
+      "fecha": "2026-12-16",
       "configuracion": "Instalación de MariaDB con salida temporal y retiro de la salida",
       "instancia": "bd-{NN}",
       "comando": "Instancias web-{NN} (10.{IP}.1.10) y bd-{NN} (10.{IP}.2.10). En bd-{NN}: NAT Gateway temporal, sudo apt install -y mariadb-server auditd cryptsetup ufw libpam-google-authenticator; luego se elimina la ruta 0.0.0.0/0 y el NAT Gateway.",
@@ -712,7 +712,7 @@
     },
     {
       "id": "B04",
-      "fecha": "2026-12-15",
+      "fecha": "2026-12-16",
       "configuracion": "Base de datos, tablas y usuario de la aplicación",
       "instancia": "bd-{NN}",
       "comando": "CREATE DATABASE ti3062_{NN}; tablas socios y prestamos (FK prestamos.socio_id -> socios.id); CREATE USER 'app{NN}'@'10.{IP}.1.10'; GRANT SELECT, INSERT ON ti3062_{NN}.* TO 'app{NN}'@'10.{IP}.1.10'; bind-address = 10.{IP}.2.10.",
@@ -727,10 +727,10 @@
     },
     {
       "id": "B05",
-      "fecha": "2026-12-15",
+      "fecha": "2026-12-16",
       "configuracion": "Despliegue de la aplicación del caso",
       "instancia": "web-{NN}",
-      "comando": "sudo apt install -y apache2 php libapache2-mod-php php-mysql ssl-cert; a2enmod ssl; a2ensite default-ssl; app en /var/www/html; credenciales en /etc/biblioteca/db.ini (640 root:www-data), fuera del código publicado.",
+      "comando": "sudo apt install -y apache2 php libapache2-mod-php php-mysql php-mbstring ssl-cert; a2enmod ssl; a2ensite default-ssl; app en /var/www/html; credenciales en /etc/biblioteca/db.ini (640 root:www-data), fuera del código publicado.",
       "justificacion": "Separar credenciales del código y validar entradas (SI-10).",
       "responsable": "dev{NN}",
       "tarea": "T08",
@@ -742,7 +742,7 @@
     },
     {
       "id": "B05b",
-      "fecha": "2026-12-15",
+      "fecha": "2026-12-16",
       "configuracion": "Copia del sistema de gestión publicada en AWS",
       "instancia": "web-{NN}",
       "comando": "sudo mkdir -p /var/www/html/gestion; sudo cp -r ti3062-{NN}/index.html ti3062-{NN}/css ti3062-{NN}/js ti3062-{NN}/data /var/www/html/gestion/",
@@ -930,7 +930,7 @@
     {
       "id": "P6",
       "objetivo": "SSH administrativo sin código TOTP",
-      "comando": "ssh web-{NN} (usuario admin{NN}, llave correcta) ingresando un código de verificación incorrecto 3 veces.",
+      "comando": "ssh web-{NN} (usuario admin{NN}, llave correcta) ingresando un código de verificación incorrecto hasta que el servidor corte la conexión.",
       "esperado": "Rechazado.",
       "obtenido": "",
       "resultado": "Pendiente",
@@ -1056,6 +1056,15 @@
       "control": "AC-17",
       "impacto": "Riesgo de abrir SSH a 0.0.0.0/0 por comodidad, exponiendo el servicio a fuerza bruta.",
       "correccion": "Mantener /32 y actualizarlo en cada sesión; en producción usar VPN o AWS Systems Manager Session Manager."
+    },
+    {
+      "id": "HZ03",
+      "descripcion": "La aplicación del caso no pide usuario ni contraseña: quien conozca la dirección puede ver los nombres de los socios y sus préstamos, e ingresar registros.",
+      "clasificacion": "Riesgo",
+      "requerimiento": "RF-03, RF-04, RF-07",
+      "control": "AC-3, IA-2",
+      "impacto": "Exposición de nombres y lecturas de los socios, y posible ingreso de registros falsos. El RUT se muestra oculto y el teléfono y el correo no aparecen en los listados.",
+      "correccion": "En el laboratorio se usan solo datos inventados. En producción se agregaría inicio de sesión para los voluntarios antes de cargar datos reales."
     }
   ],
   "cia": [
@@ -1063,7 +1072,7 @@
       "dimension": "Confidencialidad",
       "control": "SC-7 (subred privada, Security Groups, UFW), SC-28 (LUKS), IA-2(1) (MFA), AC-6 (mínimo privilegio), SC-8 (HTTPS), IA-5 (credenciales protegidas)",
       "verificacion": "P2, P5, P6, P7, P8, P9 y P16.",
-      "impacto": "Los datos personales de los socios no son accesibles desde Internet ni legibles en los respaldos."
+      "impacto": "La base de datos no es accesible desde Internet y los respaldos no se pueden leer sin la clave. La aplicación pública oculta el RUT y no muestra teléfono ni correo, pero sí nombres y préstamos (ver HZ03)."
     },
     {
       "dimension": "Integridad",
@@ -1113,6 +1122,13 @@
       "probabilidad": "Baja",
       "continuidad": "Si alguien obtiene una copia completa de ambos discos, podría abrir los respaldos.",
       "tratamiento": "Desbloqueo manual con frase o uso de un servicio de llaves (AWS KMS) en producción."
+    },
+    {
+      "riesgo": "La aplicación del caso no tiene inicio de sesión para los voluntarios.",
+      "impacto": "Alto",
+      "probabilidad": "Media",
+      "continuidad": "Un tercero podría ver nombres y préstamos o llenar la base con registros falsos, lo que obligaría a restaurar un respaldo.",
+      "tratamiento": "Aceptado solo en el laboratorio, con datos inventados. Agregar inicio de sesión por voluntario antes de usar datos reales."
     }
   ],
   "gobierno": [
@@ -1166,10 +1182,16 @@
       "control": "CP-7",
       "gobierno": "Continuidad",
       "evidencia": "Aplicación disponible al detener una de las instancias."
+    },
+    {
+      "accion": "Agregar inicio de sesión para los voluntarios en la aplicación del caso.",
+      "control": "IA-2, AC-3",
+      "gobierno": "Identidad",
+      "evidencia": "Al abrir la aplicación sin iniciar sesión no se muestran socios ni préstamos."
     }
   ],
   "cierre": {
-    "conclusion": "El proyecto implementa en AWS una aplicación para la Biblioteca Comunitaria Los Aromos que separa la capa web de la base de datos, aplica mínimo privilegio en red, sistema operativo y base de datos, exige MFA para administración, cifra los respaldos y registra las acciones críticas. Las limitaciones de AWS Academy se compensaron con controles a nivel de sistema operativo. Los riesgos residuales principales (zona única, certificado HTTPS autofirmado y respaldos locales) quedan documentados con acciones de mejora alineadas a NIST SP 800-53."
+    "conclusion": "El proyecto implementa en AWS una aplicación para la Biblioteca Comunitaria Los Aromos que separa la capa web de la base de datos, aplica mínimo privilegio en red, sistema operativo y base de datos, exige MFA para administración, cifra los respaldos y registra las acciones críticas. Las limitaciones de AWS Academy se compensaron con controles a nivel de sistema operativo. Los riesgos residuales principales (zona única, aplicación sin inicio de sesión, certificado HTTPS autofirmado y respaldos locales) quedan documentados con acciones de mejora alineadas a NIST SP 800-53."
   },
   "fuentes": [
     {
