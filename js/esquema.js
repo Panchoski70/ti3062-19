@@ -13,6 +13,7 @@ const OPC = {
   clasif: ['Falla', 'Desviación', 'Comportamiento esperado', 'Riesgo'],
   tipoDep: ['Dependencia', 'Limitación'],
   nivel: ['Alto', 'Medio', 'Bajo'],
+  prob: ['Alta', 'Media', 'Baja'],
   cia: ['Confidencialidad', 'Integridad', 'Disponibilidad'],
   gob: ['Identidad', 'Acceso', 'Monitoreo', 'Continuidad', 'Respaldo'],
   tipografia: ['helvetica', 'times', 'courier']
@@ -126,7 +127,7 @@ const MODULOS = [
         ['dimension', 'Dimensión', 'sel:cia'], ['control', 'Controles que la protegen', 'largo'], ['verificacion', 'Cómo se verificó', 'largo'], ['impacto', 'Impacto operativo', 'largo']
       ] },
       { tabla: 'riesgos', titulo: 'Riesgos residuales', campos: [
-        ['riesgo', 'Riesgo', 'largo'], ['impacto', 'Impacto', 'sel:nivel'], ['probabilidad', 'Probabilidad', 'sel:nivel'],
+        ['riesgo', 'Riesgo', 'largo'], ['impacto', 'Impacto', 'sel:nivel'], ['probabilidad', 'Probabilidad', 'sel:prob'],
         ['continuidad', 'Efecto en la continuidad', 'largo'], ['tratamiento', 'Tratamiento', 'largo']
       ] },
       { tabla: 'gobierno', titulo: 'Coherencia con Gobierno TI', campos: [
