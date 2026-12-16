@@ -40,6 +40,12 @@ function validarRut(string $rut): bool {
     return $dv === $esperado;
 }
 
+// Guarda el RUT siempre con el mismo formato (12.345.678-5), para que no se pueda repetir escrito de otra forma.
+function formatoRut(string $rut): string {
+    $r = strtoupper(preg_replace('/[^0-9kK]/', '', $rut));
+    return number_format((int)substr($r, 0, -1), 0, ',', '.') . '-' . substr($r, -1);
+}
+
 if (empty($_SESSION['csrf'])) { $_SESSION['csrf'] = bin2hex(random_bytes(16)); }
 $mensaje = $_SESSION['mensaje'] ?? null; unset($_SESSION['mensaje']);
 $error = null;
@@ -58,6 +64,7 @@ try {
             $correo = trim($_POST['correo'] ?? '');
             if ($nombre === '' || mb_strlen($nombre) > 100) { throw new InvalidArgumentException('Ingresa un nombre válido.'); }
             if (!validarRut($rut)) { throw new InvalidArgumentException('El RUT no es válido.'); }
+            $rut = formatoRut($rut);
             if ($correo !== '' && !filter_var($correo, FILTER_VALIDATE_EMAIL)) { throw new InvalidArgumentException('El correo no es válido.'); }
             if ($telefono !== '' && !preg_match('/^\+?[0-9 ]{8,15}$/', $telefono)) { throw new InvalidArgumentException('El teléfono no es válido.'); }
             $st = $db->prepare('INSERT INTO socios (nombre, rut, telefono, correo) VALUES (?, ?, ?, ?)');
@@ -95,7 +102,8 @@ try {
     }
 } catch (Throwable $ex) {
     error_log('biblioteca: ' . $ex->getMessage());
-    $error = ($ex instanceof PDOException && $ex->getCode() == 23000) ? 'Ese RUT ya está registrado.' : 'No se pudo completar la operación. Revisa la conexión con la base de datos.';
+    $codigo = $ex instanceof PDOException ? ($ex->errorInfo[1] ?? 0) : 0;
+    $error = $codigo === 1062 ? 'Ese RUT ya está registrado.' : ($codigo === 1452 ? 'El socio seleccionado no existe.' : 'No se pudo completar la operación. Revisa el registro de errores del servidor.');
     $socios = $socios ?? []; $prestamos = $prestamos ?? [];
 }
 $hoy = date('Y-m-d');
