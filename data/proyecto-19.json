@@ -178,7 +178,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-17",
       "dependencia": "T10, T11, T12",
-      "estado": "En curso"
+      "estado": "Completada"
     },
     {
       "id": "T14",
@@ -200,7 +200,7 @@
       "inicio": "2026-12-17",
       "termino": "2026-12-17",
       "dependencia": "T13",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T16",
@@ -441,8 +441,8 @@
       "servicio": "Amazon EC2 (2 instancias t3.micro Ubuntu), Amazon VPC con subred pública y privada, Internet Gateway, Security Groups, volúmenes EBS gp3 de 8 GB y snapshots.",
       "seguridad": "Security Groups con estado y referencia entre grupos, Network ACL, subredes privadas, cifrado EBS e IAM (estos dos no disponibles en AWS Academy).",
       "disponibilidad": "Varias zonas de disponibilidad por región; SLA de 99,5% para una instancia individual. Snapshots EBS para recuperación.",
-      "costo": 20.67,
-      "fuente": "Estimación referencial en us-east-1 con AWS Pricing Calculator (calculator.aws): 2 x t3.micro (~7,59 c/u), 2 x 8 GB gp3 (~0,64 c/u), 1 x 2 GB gp3 (~0,16), 1 IPv4 pública (~3,65) y snapshots (~0,40). Verificar y adjuntar enlace.",
+      "costo": 20.27,
+      "fuente": "AWS Pricing Calculator (calculator.aws), us-east-1, consultada el 17-12-2026: 2 x t3.micro Linux On-Demand (15,18), 18 GB gp3 en total (1,44) y 1 IPv4 pública (3,65). No incluye snapshots.",
       "beneficios": "Es la plataforma usada en la asignatura (AWS Academy), con documentación amplia y referencia entre Security Groups, que permite cumplir la regla de origen de la base de datos.",
       "limitaciones": "En AWS Academy no se gestiona IAM, CloudTrail ni cifrado EBS; sesiones con tiempo limitado.",
       "riesgos": "Dependencia del proveedor; la IP pública cambia al reiniciar si no se usa una Elastic IP; mala configuración de Security Groups expone servicios."
@@ -453,7 +453,7 @@
       "seguridad": "Network Security Groups y Application Security Groups, Entra ID con MFA, cifrado de discos por defecto, Microsoft Defender for Cloud.",
       "disponibilidad": "Zonas de disponibilidad en regiones seleccionadas; SLA de 99,9% para una VM con disco SSD premium.",
       "costo": 23.63,
-      "fuente": "Estimación referencial en East US con la calculadora de precios de Azure (azure.microsoft.com/pricing/calculator): 2 x B1s (~7,59 c/u), 2 discos SSD estándar (~2,40 c/u) e IP pública estándar (~3,65). Verificar y adjuntar enlace.",
+      "fuente": "Calculadora de precios de Azure (azure.microsoft.com/pricing/calculator), East US, consultada el 17-12-2026: 2 x B1s Linux (15,18) y 2 discos SSD estándar E4 de 2,40 c/u (4,80). La IP pública estándar (3,65) es un valor referencial.",
       "beneficios": "Cifrado de discos e identidad con MFA incluidos; buena integración con herramientas Microsoft.",
       "limitaciones": "No hay cuenta académica disponible en la asignatura; costo algo mayor; curva de aprendizaje distinta.",
       "riesgos": "Costos por servicios de seguridad adicionales; dependencia del proveedor; configuración de NSG con reglas por defecto permisivas para tráfico interno de la VNet."
@@ -676,8 +676,8 @@
       "tarea": "T05",
       "control": "SC-7",
       "evTitulo": "Topología: VPC, subredes y tablas de rutas",
-      "evDesc": "Mapa de recursos de VPC-{NN} (pestaña Resource map), subredes y rutas de cada tabla.",
-      "imagen": "",
+      "evDesc": "Mapa de recursos de VPC-{NN}, rutas de rt-publica-{NN} (salida por IGW-{NN}) y rutas de rt-privada-{NN} (solo local).",
+      "imagen": "evidencias/b01-topologia.png",
       "estado": "Realizado"
     },
     {
@@ -691,8 +691,8 @@
       "tarea": "T06",
       "control": "SC-7",
       "evTitulo": "Reglas de entrada de los Security Groups",
-      "evDesc": "Captura de las reglas de entrada de ambos grupos.",
-      "imagen": "",
+      "evDesc": "Reglas de entrada de gs-web-{NN} (80, 443 y 22) y de gs-bd-{NN} (3306 y 22, con origen en el Security Group de la web).",
+      "imagen": "evidencias/b02-security-groups.png",
       "estado": "Realizado"
     },
     {
@@ -751,8 +751,8 @@
       "tarea": "T16",
       "control": "SC-7",
       "evTitulo": "Sistema de gestión servido desde web-{NN}",
-      "evDesc": "Navegador en http://34.239.55.85/gestion mostrando el panel.",
-      "imagen": "",
+      "evDesc": "Panel del sistema de gestión servido desde la instancia web. La captura se tomó durante la implementación, antes de actualizar los datos finales.",
+      "imagen": "evidencias/b05b-gestion-aws.png",
       "estado": "Realizado"
     },
     {
@@ -781,8 +781,8 @@
       "tarea": "T10",
       "control": "AC-17",
       "evTitulo": "Configuración SSH efectiva",
-      "evDesc": "Salida de sshd -T filtrada con las directivas aplicadas.",
-      "imagen": "",
+      "evDesc": "Salida de sshd -T filtrada en ambas instancias, y método exigido a admin{NN}: llave más código.",
+      "imagen": "evidencias/b07-ssh.png",
       "estado": "Realizado"
     },
     {
@@ -795,9 +795,9 @@
       "responsable": "admin{NN}",
       "tarea": "T10",
       "control": "IA-2(1)",
-      "evTitulo": "Inicio de sesión con código de verificación",
-      "evDesc": "Ingreso de admin{NN} solicitando código TOTP (sin mostrar QR ni secretos).",
-      "imagen": "",
+      "evTitulo": "El servidor exige el código de verificación",
+      "evDesc": "Con la llave correcta, el servidor pide el código TOTP y cierra la conexión al recibir códigos incorrectos (misma captura de la prueba P6).",
+      "imagen": "evidencias/p6-mfa-rechazado.png",
       "estado": "Realizado"
     },
     {
@@ -846,6 +846,21 @@
       "estado": "Realizado"
     },
     {
+      "id": "B11b",
+      "fecha": "2026-12-17",
+      "configuracion": "Revisión del registro de accesos SSH",
+      "instancia": "web-{NN}",
+      "comando": "sudo aureport -l -i | tail",
+      "justificacion": "Comprobar que los ingresos quedan registrados, tanto los aceptados como los rechazados (AU-12).",
+      "responsable": "auditor{NN}",
+      "tarea": "T12",
+      "control": "AU-12",
+      "evTitulo": "Accesos SSH registrados por auditd",
+      "evDesc": "Usuario, fecha, origen y resultado de cada ingreso (yes: aceptado, no: rechazado). El origen se muestra parcialmente oculto.",
+      "imagen": "evidencias/b11-accesos.png",
+      "estado": "Realizado"
+    },
+    {
       "id": "B12",
       "fecha": "2026-12-16",
       "configuracion": "Firewall UFW coherente con los Security Groups",
@@ -872,7 +887,22 @@
       "control": "CP-9",
       "evTitulo": "Snapshots completados",
       "evDesc": "Listado de snapshots en estado completed.",
-      "imagen": "",
+      "imagen": "evidencias/b13-snapshots.png",
+      "estado": "Realizado"
+    },
+    {
+      "id": "B14",
+      "fecha": "2026-12-17",
+      "configuracion": "Inicio de sesión en el sistema de gestión",
+      "instancia": "web-{NN} y Cloudflare Pages",
+      "comando": "En web-{NN}: htpasswd -cB /etc/apache2/usuarios-gestion; /etc/apache2/conf-available/gestion.conf con AuthType Basic y Require valid-user; redirección de /gestion a HTTPS. En Cloudflare: functions/_middleware.js, con usuario y clave en variables secretas.",
+      "justificacion": "Restringir el acceso al sistema de gestión. La validación ocurre en el servidor y la clave no está en el repositorio (AC-3, IA-5).",
+      "responsable": "dev{NN}",
+      "tarea": "T16",
+      "control": "IA-5",
+      "evTitulo": "Solicitud de usuario y contraseña en /gestion",
+      "evDesc": "El servidor pide credenciales por HTTPS antes de entregar la página.",
+      "imagen": "evidencias/b14-login.png",
       "estado": "Realizado"
     }
   ],
@@ -892,10 +922,10 @@
       "objetivo": "Escaneo de puertos a bd-{NN} desde el exterior",
       "comando": "Desde el PC del estudiante: nmap -Pn -p 22,3306 10.{IP}.2.10 y consola EC2 mostrando bd-{NN} sin IP pública. Comparación: nmap -Pn -p 22,80,443,3306 34.239.55.85.",
       "esperado": "Sin acceso; sin IP pública.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "bd-{NN}: puertos 22 y 3306 filtrados y sin IP pública. web-{NN}: 22, 80 y 443 abiertos, 3306 filtrado.",
+      "resultado": "Aprobada",
       "control": "SC-7",
-      "imagen": ""
+      "imagen": "evidencias/p2-nmap.png"
     },
     {
       "id": "P3",
@@ -912,20 +942,20 @@
       "objetivo": "Salida a Internet desde bd-{NN}",
       "comando": "Desde bd-{NN}: ping -c 3 8.8.8.8; curl -m 5 https://example.com",
       "esperado": "Falla.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "ping: 100% de paquetes perdidos. curl: Connection timed out.",
+      "resultado": "Aprobada",
       "control": "SC-7",
-      "imagen": ""
+      "imagen": "evidencias/p4-sin-internet.png"
     },
     {
       "id": "P5",
       "objetivo": "SSH con contraseña o como root",
       "comando": "ssh -o PubkeyAuthentication=no admin{NN}@34.239.55.85; ssh -i ~/.ssh/admin{NN} root@34.239.55.85",
       "esperado": "Rechazado.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "Ambos intentos rechazados: Permission denied (publickey).",
+      "resultado": "Aprobada",
       "control": "AC-17",
-      "imagen": ""
+      "imagen": "evidencias/p5-ssh-rechazado.png"
     },
     {
       "id": "P6",
@@ -962,10 +992,10 @@
       "objetivo": "La aplicación responde por HTTPS",
       "comando": "curl -kI https://34.239.55.85 (desde el PC)",
       "esperado": "HTTP 200 por el puerto 443.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "HTTP/1.1 200 OK por HTTPS. El servidor no muestra su versión.",
+      "resultado": "Aprobada",
       "control": "SC-8",
-      "imagen": ""
+      "imagen": "evidencias/p9-https.png"
     },
     {
       "id": "P10",
@@ -1032,10 +1062,10 @@
       "objetivo": "Las credenciales no son accesibles",
       "comando": "curl -k https://34.239.55.85/db.ini; ls -l /etc/biblioteca/db.ini; revisión del repositorio público.",
       "esperado": "404 en web; archivo 640 root:www-data; clave ausente del repositorio.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "404 Not Found. El archivo tiene permisos 640 root:www-data (ver B05) y la clave no está en el repositorio.",
+      "resultado": "Aprobada",
       "control": "IA-5",
-      "imagen": ""
+      "imagen": "evidencias/p16-credenciales.png"
     }
   ],
   "hallazgos": [
