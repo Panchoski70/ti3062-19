@@ -1,3 +1,5 @@
+Nombre del estudiante: Francisco Tapia Reyes
+
 # ti3062-19 · Sistema de gestión del Proyecto Integrador
 
 Sistema web que reemplaza al informe tradicional de la Evaluación 4 de TI3062 (Seguridad en Infraestructura Cloud y Redes). Registra la planificación, la problemática, los requerimientos, la comparación cloud, los controles NIST SP 800-53, la bitácora de implementación con evidencias, las pruebas de validación y la evaluación final, y genera el documento técnico en PDF a partir de esos datos.
