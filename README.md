@@ -6,7 +6,7 @@ Sistema web que reemplaza al informe tradicional de la Evaluación 4 de TI3062 (
 
 Caso implementado: **Biblioteca Comunitaria Los Aromos**, registro seguro de socios y préstamos en AWS (VPC con subred pública para la web y subred privada para la base de datos).
 
-- **Autor:** Francisco Tapia · N° de lista 19
+- **Autor:** Francisco Tapia Reyes · N° de lista 19
 - **Sistema publicado:** https://ti3062-19.pages.dev
 - **Repositorio:** https://github.com/Panchoski70/ti3062-19
 
