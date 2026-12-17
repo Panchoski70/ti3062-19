@@ -8,7 +8,7 @@
     "nombreProyecto": "Proyecto Integrador: Biblioteca Comunitaria segura en AWS",
     "urlSistema": "https://ti3062-19.pages.dev",
     "urlRepo": "https://github.com/Panchoski70/ti3062-{NN}",
-    "urlApp": "http://IP-PUBLICA-WEB-19"
+    "urlApp": "http://34.239.55.85"
   },
   "hitos": [
     {
@@ -90,18 +90,18 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T03",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T06",
-      "nombre": "Configurar Security Groups sg-web-{NN} y sg-bd-{NN}",
+      "nombre": "Configurar Security Groups gs-web-{NN} y gs-bd-{NN}",
       "hito": "H2",
       "rol": "Administración",
       "responsable": "admin{NN}",
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T05",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T07",
@@ -112,7 +112,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T06",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T08",
@@ -123,7 +123,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T07",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T09",
@@ -134,7 +134,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T07",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T10",
@@ -145,7 +145,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T09",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T11",
@@ -156,7 +156,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T09",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T12",
@@ -167,7 +167,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T09",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T13",
@@ -178,7 +178,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-17",
       "dependencia": "T10, T11, T12",
-      "estado": "Pendiente"
+      "estado": "En curso"
     },
     {
       "id": "T14",
@@ -186,10 +186,10 @@
       "hito": "H4",
       "rol": "Administración",
       "responsable": "admin{NN}",
-      "inicio": "2026-12-17",
-      "termino": "2026-12-17",
+      "inicio": "2026-12-16",
+      "termino": "2026-12-16",
       "dependencia": "T11",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T15",
@@ -211,7 +211,7 @@
       "inicio": "2026-12-16",
       "termino": "2026-12-16",
       "dependencia": "T08",
-      "estado": "Pendiente"
+      "estado": "Completada"
     },
     {
       "id": "T17",
@@ -261,7 +261,7 @@
   "caracteristicas": [
     {
       "caracteristica": "Datos personales sensibles (RUT, teléfono, correo)",
-      "diseno": "La base de datos se ubica en una subred privada sin IP pública y solo acepta conexiones desde sg-web-{NN}."
+      "diseno": "La base de datos se ubica en una subred privada sin IP pública y solo acepta conexiones desde gs-web-{NN}."
     },
     {
       "caracteristica": "Acceso remoto de voluntarios",
@@ -427,7 +427,7 @@
     {
       "tipo": "Limitación",
       "descripcion": "Las sesiones de AWS Academy duran unas 4 horas y al terminar apagan las instancias.",
-      "impacto": "Se asocia la Elastic IP EIP-{NN} a web-{NN} para mantener la misma IP pública entre sesiones, y el volumen LUKS se desbloquea al arrancar. La IP del administrador sí puede cambiar y obliga a actualizar la regla SSH de sg-web-{NN}."
+      "impacto": "Se asocia la Elastic IP EIP-{NN} a web-{NN} para mantener la misma IP pública entre sesiones, y el volumen LUKS se desbloquea al arrancar. La IP del administrador sí puede cambiar y obliga a actualizar la regla SSH de gs-web-{NN}."
     },
     {
       "tipo": "Limitación",
@@ -485,7 +485,7 @@
     },
     {
       "componente": "Base de datos",
-      "acceso": "Puerto 3306 solo desde sg-web-{NN}; usuario app{NN} con SELECT e INSERT solo sobre ti3062_{NN}, ligado a la IP privada de web-{NN}.",
+      "acceso": "Puerto 3306 solo desde gs-web-{NN}; usuario app{NN} con SELECT e INSERT solo sobre ti3062_{NN}, ligado a la IP privada de web-{NN}.",
       "rol": "Protege los datos personales de los socios."
     },
     {
@@ -495,7 +495,7 @@
     },
     {
       "componente": "Respaldos",
-      "acceso": "Volumen LUKS montado en /respaldos con permisos 700 para administración.",
+      "acceso": "Volumen LUKS montado en /respaldos con permisos 750 para administración.",
       "rol": "Protege la confidencialidad de las copias de la base de datos."
     }
   ],
@@ -508,7 +508,7 @@
       "capa": "Identidad",
       "requerimiento": "RF-03, RNF-02",
       "impacto": "Un usuario comprometido no puede administrar el sistema completo.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     },
     {
       "codigo": "IA-2(1)",
@@ -518,7 +518,7 @@
       "capa": "Identidad",
       "requerimiento": "RNF-02",
       "impacto": "La llave por sí sola no basta para entrar como administrador.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     },
     {
       "codigo": "AC-17",
@@ -528,17 +528,17 @@
       "capa": "Identidad",
       "requerimiento": "RNF-02",
       "impacto": "Reduce intentos válidos y sesiones abandonadas.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     },
     {
       "codigo": "SC-7",
       "nombre": "Protección de límites",
       "riesgo": "Exposición de la base de datos a Internet y salida no controlada.",
-      "punto": "VPC-{NN} con subred privada sin ruta a Internet, sg-web-{NN}, sg-bd-{NN} y UFW en ambas instancias.",
+      "punto": "VPC-{NN} con subred privada sin ruta a Internet, gs-web-{NN}, gs-bd-{NN} y UFW en ambas instancias.",
       "capa": "Red",
       "requerimiento": "RNF-01",
       "impacto": "La base de datos queda inalcanzable desde fuera de la VPC.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     },
     {
       "codigo": "SC-28",
@@ -548,7 +548,7 @@
       "capa": "Proveedor",
       "requerimiento": "RNF-03",
       "impacto": "Los respaldos son ilegibles sin la clave del volumen.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     },
     {
       "codigo": "AU-12",
@@ -558,7 +558,7 @@
       "capa": "Identidad",
       "requerimiento": "RNF-04",
       "impacto": "Permite saber quién hizo qué y cuándo.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     },
     {
       "codigo": "CP-9",
@@ -568,7 +568,7 @@
       "capa": "Proveedor",
       "requerimiento": "RNF-05",
       "impacto": "Recuperación de la información en menos de 1 hora.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     },
     {
       "codigo": "SI-10",
@@ -578,7 +578,7 @@
       "capa": "Aplicación",
       "requerimiento": "RF-01, RF-02",
       "impacto": "Los formularios no permiten ejecutar consultas maliciosas.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     },
     {
       "codigo": "SC-8",
@@ -598,7 +598,7 @@
       "capa": "Identidad",
       "requerimiento": "RNF-02, RNF-08",
       "impacto": "Cada persona usa su propia llave y la clave de la BD no es pública.",
-      "estado": "Pendiente"
+      "estado": "Implementado"
     }
   ],
   "red": [
@@ -640,27 +640,27 @@
   ],
   "sg": [
     {
-      "grupo": "sg-web-{NN}",
+      "grupo": "gs-web-{NN}",
       "puerto": "80, 443 (HTTP/HTTPS)",
       "origen": "0.0.0.0/0",
       "justificacion": "Acceso público de los voluntarios a la aplicación."
     },
     {
-      "grupo": "sg-web-{NN}",
+      "grupo": "gs-web-{NN}",
       "puerto": "22 (SSH)",
       "origen": "IP de administración del estudiante (/32)",
       "justificacion": "Administración remota solo desde un origen conocido."
     },
     {
-      "grupo": "sg-bd-{NN}",
+      "grupo": "gs-bd-{NN}",
       "puerto": "3306 (MariaDB)",
-      "origen": "sg-web-{NN} (instancia 10.{IP}.1.10)",
+      "origen": "gs-web-{NN} (instancia 10.{IP}.1.10)",
       "justificacion": "Solo la aplicación web puede conectarse a la base de datos."
     },
     {
-      "grupo": "sg-bd-{NN}",
+      "grupo": "gs-bd-{NN}",
       "puerto": "22 (SSH)",
-      "origen": "sg-web-{NN} (bastión)",
+      "origen": "gs-web-{NN} (bastión)",
       "justificacion": "La base de datos solo se administra saltando desde web-{NN}."
     }
   ],
@@ -678,14 +678,14 @@
       "evTitulo": "Topología: VPC, subredes y tablas de rutas",
       "evDesc": "Mapa de recursos de VPC-{NN} (pestaña Resource map), subredes y rutas de cada tabla.",
       "imagen": "",
-      "estado": "Pendiente"
+      "estado": "Realizado"
     },
     {
       "id": "B02",
       "fecha": "2026-12-16",
       "configuracion": "Security Groups con mínimo privilegio",
       "instancia": "AWS",
-      "comando": "sg-web-{NN}: 80/443 desde 0.0.0.0/0, 22 desde IP/32. sg-bd-{NN}: 3306 y 22 solo desde sg-web-{NN}.",
+      "comando": "gs-web-{NN}: 80/443 desde 0.0.0.0/0, 22 desde IP/32. gs-bd-{NN}: 3306 y 22 solo desde gs-web-{NN}.",
       "justificacion": "Exponer solo lo necesario (SC-7).",
       "responsable": "admin{NN}",
       "tarea": "T06",
@@ -693,22 +693,22 @@
       "evTitulo": "Reglas de entrada de los Security Groups",
       "evDesc": "Captura de las reglas de entrada de ambos grupos.",
       "imagen": "",
-      "estado": "Pendiente"
+      "estado": "Realizado"
     },
     {
       "id": "B03",
       "fecha": "2026-12-16",
-      "configuracion": "Instalación de MariaDB con salida temporal y retiro de la salida",
+      "configuracion": "Lanzamiento de instancias e instalación de MariaDB con salida temporal",
       "instancia": "bd-{NN}",
-      "comando": "Instancias web-{NN} (10.{IP}.1.10) y bd-{NN} (10.{IP}.2.10). En bd-{NN}: NAT Gateway temporal, sudo apt install -y mariadb-server auditd cryptsetup ufw libpam-google-authenticator; luego se elimina la ruta 0.0.0.0/0 y el NAT Gateway.",
-      "justificacion": "Instalar paquetes y dejar el estado final sin Internet.",
+      "comando": "Instancias web-{NN} (10.{IP}.1.10) y bd-{NN} (10.{IP}.2.10). Se intentó la salida con un NAT Gateway, sin éxito, y se eliminó junto con su ruta. Los paquetes se instalaron con un túnel SSH temporal desde el equipo de administración: ssh -R 1080 bd-{NN}; Acquire::http::Proxy \"socks5h://127.0.0.1:1080\" en /etc/apt/apt.conf.d/99tunel; sudo apt install -y mariadb-server auditd cryptsetup ufw libpam-google-authenticator. Al terminar se borró 99tunel.",
+      "justificacion": "Instalar paquetes sin abrir la subred privada y dejar el estado final sin Internet.",
       "responsable": "admin{NN}",
       "tarea": "T07",
       "control": "SC-7",
-      "evTitulo": "Tabla de rutas privada final",
-      "evDesc": "Tabla rt-privada-{NN} solo con la ruta local.",
-      "imagen": "",
-      "estado": "Pendiente"
+      "evTitulo": "Instancias web-{NN} y bd-{NN}",
+      "evDesc": "Ambas instancias en ejecución en us-east-1a. Solo web-{NN} tiene IP pública.",
+      "imagen": "evidencias/b03-instancias.png",
+      "estado": "Realizado"
     },
     {
       "id": "B04",
@@ -722,8 +722,8 @@
       "control": "AC-6",
       "evTitulo": "Permisos del usuario app{NN}",
       "evDesc": "Salida de SHOW GRANTS para app{NN}.",
-      "imagen": "",
-      "estado": "Pendiente"
+      "imagen": "evidencias/b04-usuario-bd.png",
+      "estado": "Realizado"
     },
     {
       "id": "B05",
@@ -736,9 +736,9 @@
       "tarea": "T08",
       "control": "SI-10",
       "evTitulo": "Aplicación operativa",
-      "evDesc": "Formulario de préstamo y listado leído desde la base de datos.",
-      "imagen": "",
-      "estado": "Pendiente"
+      "evDesc": "Listados de préstamos y socios leídos desde la base de datos, y permisos del archivo de credenciales (solo root y el servidor web).",
+      "imagen": "evidencias/b05-aplicacion.png",
+      "estado": "Realizado"
     },
     {
       "id": "B05b",
@@ -751,9 +751,9 @@
       "tarea": "T16",
       "control": "SC-7",
       "evTitulo": "Sistema de gestión servido desde web-{NN}",
-      "evDesc": "Navegador en http://IP-PUBLICA-WEB-{NN}/gestion mostrando el panel.",
+      "evDesc": "Navegador en http://34.239.55.85/gestion mostrando el panel.",
       "imagen": "",
-      "estado": "Pendiente"
+      "estado": "Realizado"
     },
     {
       "id": "B06",
@@ -766,9 +766,9 @@
       "tarea": "T09",
       "control": "AC-6",
       "evTitulo": "Usuarios, grupos y sudoers",
-      "evDesc": "Salida de id de cada usuario, ls -l de directorios y contenido de sudoers.d.",
-      "imagen": "",
-      "estado": "Pendiente"
+      "evDesc": "Usuarios con su grupo, directorios por área y reglas de sudo en cada instancia. La captura es anterior a la eliminación del usuario ubuntu.",
+      "imagen": "evidencias/b06-usuarios.png",
+      "estado": "Realizado"
     },
     {
       "id": "B07",
@@ -783,7 +783,7 @@
       "evTitulo": "Configuración SSH efectiva",
       "evDesc": "Salida de sshd -T filtrada con las directivas aplicadas.",
       "imagen": "",
-      "estado": "Pendiente"
+      "estado": "Realizado"
     },
     {
       "id": "B08",
@@ -798,22 +798,22 @@
       "evTitulo": "Inicio de sesión con código de verificación",
       "evDesc": "Ingreso de admin{NN} solicitando código TOTP (sin mostrar QR ni secretos).",
       "imagen": "",
-      "estado": "Pendiente"
+      "estado": "Realizado"
     },
     {
       "id": "B09",
       "fecha": "2026-12-16",
       "configuracion": "Volumen cifrado LUKS en /respaldos",
       "instancia": "bd-{NN}",
-      "comando": "cryptsetup luksFormat /dev/nvme1n1; cryptsetup open con nombre respaldos; mkfs.ext4 /dev/mapper/respaldos; montaje en /respaldos; desbloqueo al arranque con /etc/crypttab (llave en /root, permisos 400) y /etc/fstab con nofail.",
+      "comando": "cryptsetup luksFormat /dev/nvme1n1; cryptsetup open con nombre respaldos; mkfs.ext4 /dev/mapper/respaldos; montaje en /respaldos (750 root:gadmin{NN}); desbloqueo al arranque con llave en /root (permisos 400) agregada con luksAddKey --pbkdf pbkdf2, /etc/crypttab (nofail, key-slot=1) y /etc/fstab con nofail.",
       "justificacion": "Cifrado en reposo de los respaldos (SC-28).",
       "responsable": "admin{NN}",
       "tarea": "T11",
       "control": "SC-28",
       "evTitulo": "Volumen LUKS montado",
-      "evDesc": "Salida de lsblk y cryptsetup status.",
-      "imagen": "",
-      "estado": "Pendiente"
+      "evDesc": "Salida de lsblk -f, cryptsetup status y df.",
+      "imagen": "evidencias/b09-luks.png",
+      "estado": "Realizado"
     },
     {
       "id": "B10",
@@ -826,9 +826,9 @@
       "tarea": "T11",
       "control": "CP-9",
       "evTitulo": "Cron, archivos de respaldo y restauración",
-      "evDesc": "crontab, listado de /respaldos y conteo de registros tras restaurar.",
-      "imagen": "",
-      "estado": "Pendiente"
+      "evDesc": "Tarea diaria de cron, tres respaldos generados automáticamente (la tarea se dejó cada 2 minutos durante la prueba y luego volvió a diaria) y conteo de registros tras restaurar.",
+      "imagen": "evidencias/b10-respaldos.png",
+      "estado": "Realizado"
     },
     {
       "id": "B11",
@@ -841,28 +841,28 @@
       "tarea": "T12",
       "control": "AU-12",
       "evTitulo": "Reglas auditd cargadas",
-      "evDesc": "Salida de auditctl -l y un ausearch de ejemplo.",
-      "imagen": "",
-      "estado": "Pendiente"
+      "evDesc": "Reglas cargadas en ambas instancias y búsqueda de un cambio en sshd_config hecho por admin{NN}.",
+      "imagen": "evidencias/b11-auditd.png",
+      "estado": "Realizado"
     },
     {
       "id": "B12",
       "fecha": "2026-12-16",
       "configuracion": "Firewall UFW coherente con los Security Groups",
       "instancia": "web-{NN} y bd-{NN}",
-      "comando": "web-{NN}: ufw default deny incoming; allow 80/tcp y 443/tcp; limit 22/tcp (el origen de SSH lo restringe sg-web-{NN}). bd-{NN}: ufw default deny incoming; allow from 10.{IP}.1.10 to any port 3306,22 proto tcp.",
-      "justificacion": "Defensa en profundidad: el host replica las reglas del Security Group. En web-{NN} SSH se limita por intentos para no bloquear la administración si cambia la IP del administrador; el origen lo controla sg-web-{NN} (SC-7).",
+      "comando": "web-{NN}: ufw default deny incoming; allow 80/tcp y 443/tcp; limit 22/tcp (el origen de SSH lo restringe gs-web-{NN}). bd-{NN}: ufw default deny incoming; allow from 10.{IP}.1.10 to any port 3306,22 proto tcp.",
+      "justificacion": "Defensa en profundidad: el host replica las reglas del Security Group. En web-{NN} SSH se limita por intentos para no bloquear la administración si cambia la IP del administrador; el origen lo controla gs-web-{NN} (SC-7).",
       "responsable": "admin{NN}",
       "tarea": "T12",
       "control": "SC-7",
       "evTitulo": "Estado de UFW",
       "evDesc": "Salida de ufw status verbose en ambas instancias.",
-      "imagen": "",
-      "estado": "Pendiente"
+      "imagen": "evidencias/b12-ufw.png",
+      "estado": "Realizado"
     },
     {
       "id": "B13",
-      "fecha": "2026-12-17",
+      "fecha": "2026-12-16",
       "configuracion": "Snapshots de volúmenes",
       "instancia": "AWS",
       "comando": "Consola EC2 > Volumes > Create snapshot para el disco de web-{NN} y los dos discos de bd-{NN}.",
@@ -873,24 +873,24 @@
       "evTitulo": "Snapshots completados",
       "evDesc": "Listado de snapshots en estado completed.",
       "imagen": "",
-      "estado": "Pendiente"
+      "estado": "Realizado"
     }
   ],
   "pruebas": [
     {
       "id": "P1",
       "objetivo": "Acceso a la aplicación desde Internet (80/443)",
-      "comando": "Navegador: http://IP-PUBLICA-WEB-{NN} y https://IP-PUBLICA-WEB-{NN}; registrar un socio y un préstamo y ver ambos listados.",
+      "comando": "Navegador: http://34.239.55.85 y https://34.239.55.85; registrar un socio y un préstamo y ver ambos listados.",
       "esperado": "Aplicación operativa, inserta y lista datos.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "La aplicación abre por HTTP y HTTPS. Se registró un socio y un préstamo nuevos y ambos aparecen en los listados (7 préstamos y 6 socios).",
+      "resultado": "Aprobada",
       "control": "SC-7, SI-10",
-      "imagen": ""
+      "imagen": "evidencias/p1-app.png"
     },
     {
       "id": "P2",
       "objetivo": "Escaneo de puertos a bd-{NN} desde el exterior",
-      "comando": "Desde el PC del estudiante: nmap -Pn -p 22,3306 10.{IP}.2.10 y consola EC2 mostrando bd-{NN} sin IP pública. Comparación: nmap -Pn -p 22,80,443,3306 IP-PUBLICA-WEB-{NN}.",
+      "comando": "Desde el PC del estudiante: nmap -Pn -p 22,3306 10.{IP}.2.10 y consola EC2 mostrando bd-{NN} sin IP pública. Comparación: nmap -Pn -p 22,80,443,3306 34.239.55.85.",
       "esperado": "Sin acceso; sin IP pública.",
       "obtenido": "",
       "resultado": "Pendiente",
@@ -902,10 +902,10 @@
       "objetivo": "Conexión web a base de datos con el usuario de la aplicación",
       "comando": "Desde web-{NN}: mysql -h 10.{IP}.2.10 -u app{NN} -p ti3062_{NN} -e 'SELECT COUNT(*) FROM prestamos;'. Desde bd-{NN}: mysql -h 10.{IP}.2.10 -u app{NN} -p (debe ser rechazado).",
       "esperado": "Conexión exitosa solo desde web-{NN}.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "Desde web-{NN} la consulta responde (7 préstamos). Desde bd-{NN} el servidor rechaza la conexión: Host 10.{IP}.2.10 is not allowed to connect.",
+      "resultado": "Aprobada",
       "control": "AC-6, SC-7",
-      "imagen": ""
+      "imagen": "evidencias/p3-conexion.png"
     },
     {
       "id": "P4",
@@ -920,7 +920,7 @@
     {
       "id": "P5",
       "objetivo": "SSH con contraseña o como root",
-      "comando": "ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password admin{NN}@IP-PUBLICA-WEB-{NN}; ssh -i ~/.ssh/admin{NN} root@IP-PUBLICA-WEB-{NN}",
+      "comando": "ssh -o PubkeyAuthentication=no admin{NN}@34.239.55.85; ssh -i ~/.ssh/admin{NN} root@34.239.55.85",
       "esperado": "Rechazado.",
       "obtenido": "",
       "resultado": "Pendiente",
@@ -932,35 +932,35 @@
       "objetivo": "SSH administrativo sin código TOTP",
       "comando": "ssh web-{NN} (usuario admin{NN}, llave correcta) ingresando un código de verificación incorrecto hasta que el servidor corte la conexión.",
       "esperado": "Rechazado.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "Tres códigos incorrectos y el servidor cerró la conexión: Too many authentication failures.",
+      "resultado": "Aprobada",
       "control": "IA-2(1)",
-      "imagen": ""
+      "imagen": "evidencias/p6-mfa-rechazado.png"
     },
     {
       "id": "P7",
       "objetivo": "Comando no autorizado en sudoers",
-      "comando": "Como dev{NN}: sudo cat /etc/shadow. Luego como auditor{NN}: sudo ausearch -k sudo_uso -i --start today y sudo tail -n 100 /var/log/auth.log (línea 'command not allowed').",
+      "comando": "Como dev{NN}: sudo cat /etc/shadow. Luego como auditor{NN}: sudo tail -n 100 /var/log/auth.log | grep 'command not allowed' y sudo ausearch -k sudo_uso -i --start today | grep auid=dev{NN}",
       "esperado": "Denegado y registrado en auditd.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "El comando fue denegado a dev{NN}. El intento aparece en auth.log como command not allowed y en auditd con auid=dev{NN}.",
+      "resultado": "Aprobada",
       "control": "AC-6, AU-12",
-      "imagen": ""
+      "imagen": "evidencias/p7-sudo.png"
     },
     {
       "id": "P8",
       "objetivo": "Lectura del volumen LUKS cerrado",
       "comando": "En bd-{NN}: sudo umount /respaldos; sudo cryptsetup close respaldos; sudo file -s /dev/nvme1n1; sudo mount /dev/nvme1n1 /mnt (falla); sudo dd if=/dev/nvme1n1 bs=1M skip=16 count=1 2>/dev/null | od -c | head",
       "esperado": "Datos ilegibles.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "El disco se identifica como LUKS, el montaje falla (unknown filesystem type crypto_LUKS) y el contenido se ve como datos sin sentido.",
+      "resultado": "Aprobada",
       "control": "SC-28",
-      "imagen": ""
+      "imagen": "evidencias/p8-luks-cerrado.png"
     },
     {
       "id": "P9",
       "objetivo": "La aplicación responde por HTTPS",
-      "comando": "curl -kI https://IP-PUBLICA-WEB-{NN} (desde el PC)",
+      "comando": "curl -kI https://34.239.55.85 (desde el PC)",
       "esperado": "HTTP 200 por el puerto 443.",
       "obtenido": "",
       "resultado": "Pendiente",
@@ -972,65 +972,65 @@
       "objetivo": "Intento de inyección SQL en el formulario",
       "comando": "Formulario de socio con nombre: x' OR '1'='1 y RUT válido; revisar el listado.",
       "esperado": "Se guarda como texto literal; no altera ni expone datos.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "El texto se guardó tal cual como nombre del socio. No se alteraron ni expusieron otros datos.",
+      "resultado": "Aprobada",
       "control": "SI-10",
-      "imagen": ""
+      "imagen": "evidencias/p10-inyeccion.png"
     },
     {
       "id": "P11",
       "objetivo": "El usuario de la aplicación no puede borrar ni modificar",
       "comando": "Desde web-{NN}: mysql -h 10.{IP}.2.10 -u app{NN} -p ti3062_{NN} -e 'DELETE FROM prestamos;'",
       "esperado": "Acceso denegado (sin privilegio DELETE).",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "Denegado: DELETE command denied to user app{NN}.",
+      "resultado": "Aprobada",
       "control": "AC-6",
-      "imagen": ""
+      "imagen": "evidencias/p11-sin-delete.png"
     },
     {
       "id": "P12",
       "objetivo": "Restauración del respaldo",
       "comando": "En bd-{NN}: restaurar el último respaldo en ti3062_{NN}_prueba y comparar COUNT(*) con la base original.",
       "esperado": "Mismo número de registros.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "6 registros en la base original y 6 en la restaurada.",
+      "resultado": "Aprobada",
       "control": "CP-9",
-      "imagen": ""
+      "imagen": "evidencias/b10-respaldos.png"
     },
     {
       "id": "P13",
       "objetivo": "Cambios críticos quedan registrados en auditd",
       "comando": "sudo touch /etc/ssh/sshd_config; sudo ausearch -k cambios_ssh -i | tail",
       "esperado": "Evento con usuario (auid) admin{NN}, fecha y archivo.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "Evento registrado con auid=admin{NN}, fecha, hora y archivo /etc/ssh/sshd_config.",
+      "resultado": "Aprobada",
       "control": "AU-12",
-      "imagen": ""
+      "imagen": "evidencias/b11-auditd.png"
     },
     {
       "id": "P14",
       "objetivo": "Recuperación tras reinicio",
       "comando": "sudo reboot en bd-{NN}; luego df -h /respaldos y abrir la aplicación.",
       "esperado": "/respaldos montado y aplicación operativa sin pasos manuales.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "Tras el reinicio, /respaldos quedó montado y MariaDB activa sin pasos manuales. La aplicación siguió listando datos.",
+      "resultado": "Aprobada",
       "control": "CP-9",
-      "imagen": ""
+      "imagen": "evidencias/p14-reinicio.png"
     },
     {
       "id": "P15",
       "objetivo": "Separación de directorios por área",
       "comando": "Como dev{NN}: ls /srv/areas/administracion y touch /srv/areas/desarrollo/prueba.txt",
       "esperado": "Denegado en administración; permitido en desarrollo.",
-      "obtenido": "",
-      "resultado": "Pendiente",
+      "obtenido": "Permission denied en administración. En desarrollo se creó el archivo prueba.txt.",
+      "resultado": "Aprobada",
       "control": "AC-6",
-      "imagen": ""
+      "imagen": "evidencias/p15-areas.png"
     },
     {
       "id": "P16",
       "objetivo": "Las credenciales no son accesibles",
-      "comando": "curl -k https://IP-PUBLICA-WEB-{NN}/db.ini y ls -l /etc/biblioteca/db.ini; búsqueda de la clave en GitHub.",
+      "comando": "curl -k https://34.239.55.85/db.ini; ls -l /etc/biblioteca/db.ini; revisión del repositorio público.",
       "esperado": "404 en web; archivo 640 root:www-data; clave ausente del repositorio.",
       "obtenido": "",
       "resultado": "Pendiente",
@@ -1050,7 +1050,7 @@
     },
     {
       "id": "HZ02",
-      "descripcion": "La IP pública del administrador cambia (por ejemplo, al conectarse desde la sede) y obliga a editar la regla SSH de sg-web-{NN}.",
+      "descripcion": "La IP pública del administrador cambia (por ejemplo, al conectarse desde la sede) y obliga a editar la regla SSH de gs-web-{NN}.",
       "clasificacion": "Riesgo",
       "requerimiento": "RNF-02",
       "control": "AC-17",
@@ -1065,6 +1065,33 @@
       "control": "AC-3, IA-2",
       "impacto": "Exposición de nombres y lecturas de los socios, y posible ingreso de registros falsos. El RUT se muestra oculto y el teléfono y el correo no aparecen en los listados.",
       "correccion": "En el laboratorio se usan solo datos inventados. En producción se agregaría inicio de sesión para los voluntarios antes de cargar datos reales."
+    },
+    {
+      "id": "HZ04",
+      "descripcion": "AWS no permite nombres de Security Group que comiencen con \"sg-\".",
+      "clasificacion": "Desviación",
+      "requerimiento": "RNF-01",
+      "control": "SC-7",
+      "impacto": "Solo cambia el nombre. Las reglas son las solicitadas, por lo que la protección no se ve afectada.",
+      "correccion": "Se usaron los nombres gs-web-{NN} y gs-bd-{NN}, que conservan el número de lista."
+    },
+    {
+      "id": "HZ05",
+      "descripcion": "bd-{NN} no logró salir a Internet con el NAT Gateway temporal. La ruta apareció primero en estado Blackhole y, ya activa, la instalación siguió fallando.",
+      "clasificacion": "Falla",
+      "requerimiento": "RNF-01",
+      "control": "SC-7",
+      "impacto": "No se podían instalar los paquetes de la base de datos. Dejar el NAT encendido habría mantenido una salida innecesaria y un costo por hora.",
+      "correccion": "Se instaló mediante un túnel SSH temporal y se eliminaron el NAT y su ruta. La subred privada quedó solo con la ruta local."
+    },
+    {
+      "id": "HZ06",
+      "descripcion": "Al abrir el volumen LUKS en la t3.micro, el sistema avisó que la operación podía requerir más memoria de la disponible.",
+      "clasificacion": "Riesgo",
+      "requerimiento": "RNF-05, RNF-09",
+      "control": "SC-28, CP-9",
+      "impacto": "El volumen podría no abrirse al encender la instancia y el respaldo diario no se realizaría.",
+      "correccion": "La llave de arranque, generada al azar, se agregó con un método de bajo uso de memoria (PBKDF2). El reinicio se probó en P14."
     }
   ],
   "cia": [
