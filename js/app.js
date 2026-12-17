@@ -126,10 +126,10 @@ function topologiaSVG() {
     <rect x="265" y="90" width="150" height="56" rx="6" fill="#fff" stroke="#627080"/><text x="340" y="112" font-size="12" font-weight="600" text-anchor="middle">web-${n}</text><text x="340" y="130" font-size="11" text-anchor="middle" fill="#627080">10.${ip}.1.10 · Apache/PHP</text>
     <rect x="480" y="90" width="150" height="56" rx="6" fill="#fff" stroke="#627080"/><text x="555" y="112" font-size="12" font-weight="600" text-anchor="middle">bd-${n}</text><text x="555" y="130" font-size="11" text-anchor="middle" fill="#627080">10.${ip}.2.10 · MariaDB</text>
     <line x1="415" y1="118" x2="480" y2="118" stroke="#627080"/><text x="447" y="110" font-size="10" text-anchor="middle" fill="#627080">3306/22</text>
-    <text x="250" y="175" font-size="11" fill="#4a5563">sg-web-${n}: 80 y 443 públicos</text>
+    <text x="250" y="175" font-size="11" fill="#4a5563">gs-web-${n}: 80 y 443 públicos</text>
     <text x="250" y="192" font-size="11" fill="#4a5563">22 solo desde IP del admin</text>
     <text x="250" y="209" font-size="11" fill="#4a5563">Ruta 0.0.0.0/0 hacia IGW-${n}</text>
-    <text x="465" y="175" font-size="11" fill="#4a5563">sg-bd-${n}: solo desde sg-web-${n}</text>
+    <text x="465" y="175" font-size="11" fill="#4a5563">gs-bd-${n}: solo desde gs-web-${n}</text>
     <text x="465" y="192" font-size="11" fill="#4a5563">Sin IP pública ni ruta a Internet</text>
     <text x="465" y="209" font-size="11" fill="#4a5563">/respaldos cifrado con LUKS</text>
   </svg></div>`;

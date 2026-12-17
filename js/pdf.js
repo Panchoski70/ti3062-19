@@ -18,7 +18,7 @@ async function generarPDF(opciones = {}) {
   const op = opcionesDocumento();
   const F = OPC.tipografia.includes(op.tipografia) ? op.tipografia : 'helvetica';
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
   const AN = 210, AL = 297, MI = 18, ANCHO = AN - 2 * MI;
   const AZUL = [31, 95, 139];
   let y = MI;
@@ -73,7 +73,7 @@ async function generarPDF(opciones = {}) {
     if (!img) { parrafo('(No se encontró la imagen ' + ruta + ')', { tam: 9 }); return; }
     let w = ANCHO, h = w * img.h / img.w;
     if (h > 120) { h = 120; w = h * img.w / img.h; }
-    espacio(h + 4); doc.addImage(img.url, img.formato, MI, y, w, h); y += h + 6;
+    espacio(h + 4); doc.addImage(img.url, img.formato, MI, y, w, h, undefined, 'FAST'); y += h + 6;
   };
   const k = indicadores();
   const aDatos = obj => Object.entries(obj).map(([etq, valor]) => ({ etq, valor }));
